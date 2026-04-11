@@ -1,6 +1,2 @@
-# Projet-MI-A
-
-
-
-blabla
+# FlipTek
 
