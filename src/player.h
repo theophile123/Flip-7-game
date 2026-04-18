@@ -13,4 +13,4 @@ int askNumberPlayers();
 void initPlayers(int NbPlayers, Player* tab);
 
 
-#endif PLAYER_H
+#endif
