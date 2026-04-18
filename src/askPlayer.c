@@ -8,6 +8,7 @@ int askNumberPlayers(){
     // declaration of variables
     int N = -1;
     int itemsRead = 0;
+    char nextChar;
     
     // loop
     do{
@@ -15,15 +16,20 @@ int askNumberPlayers(){
         printf("Saisir le nombre de joueur : ");
 
     
-        itemsRead = scanf("%d", &N);
-        
-        while(getchar() != '\n');       // Empty the buffer
-        
-        if(itemsRead != 1 || N < 2){
-            printf("Erreur de saisie (entrez un nombre entier >= 2).\n");   
-        }
+        itemsRead = scanf("%d%c", &N, &nextChar);
 
-    } while( itemsRead != 1 || N < 2 );
+        if(itemsRead == 2 && nextChar == '\n' && N >= 2){
+            break;
+        }
+        
+
+        if(nextChar != '\n'){
+            while(getchar() != '\n');       // Empty the buffer
+        }
+        
+        printf("Erreur de saisie (entrez uniquement un nombre entier >= 2).\n");   
+
+    } while(1);
 
     printf("\n");
 
@@ -34,10 +40,32 @@ int askNumberPlayers(){
 // init players. Arguments : int NbPlayers, Player* tab. Return : tab by ptr 
 void initPlayers(int NbPlayers, Player* tab){
 
+    int itemsRead;
+    char nextChar;
+
     for(int i=0; i<NbPlayers; i++){
 
-        printf("Saisir le pseudo du joueur %d : ",i+1); // fill the pseudo
-        scanf("%s", (tab+i)->pseudo );
+        itemsRead = 0;
+
+        do{
+
+            printf("Saisir le pseudo du joueur %d : ",i+1); // fill the pseudo
+            
+            itemsRead = scanf("%49s%c", (tab+i)->pseudo, &nextChar); //
+
+            if(itemsRead == 2 && nextChar == '\n'){
+                break;
+            }
+
+            if(nextChar != '\n'){
+                while(getchar() != '\n');       // Empty the buffer
+            }
+
+            printf("Erreur de saisie (entrer un pseudo sans espace).\n");
+       
+        } while(1);
+
+        printf("%s", (tab+i)->pseudo);
 
         (tab+i)->score = 0;                             // init the score
 
