@@ -1,12 +1,13 @@
 # Compiler and flags
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror -c
+# J'ai retiré le -c et ajouté -I./src pour qu'il trouve toujours tes fichiers .h
+CFLAGS = -Wall -Wextra -Werror -I./src
 
 # Executable name
-TARGET = app
+TARGET = Flip7
 
-# Source and object files
-SRCS = $(wildcard *.c)
+# Source files : On cherche à la racine ET dans le dossier src
+SRCS = main.c $(wildcard src/*.c)
 OBJS = $(SRCS:.c=.o)
 
 # Default target
@@ -16,9 +17,9 @@ all: $(TARGET)
 $(TARGET): $(OBJS)
 	$(CC) $(OBJS) -o $(TARGET)
 
-# Pattern rule: build .o from .c (in root directory)
+# Pattern rule: build .o from .c
 %.o: %.c
-	$(CC) $(CFLAGS) $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 # Clean object files
 clean:
