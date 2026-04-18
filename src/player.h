@@ -1,3 +1,6 @@
+#ifndef PLAYER_H
+#define PLAYER_H
+
 typedef struct{
     char pseudo[50];
     int score;
@@ -8,3 +11,6 @@ typedef struct{
 int askNumberPlayers();
 
 void initPlayers(int NbPlayers, Player* tab);
+
+
+#endif PLAYER_H
