@@ -20,10 +20,10 @@ Pour compiler et lancer ce jeu, vous devez disposer de :
 ## 🚀 Installation et Lancement
 
 1. **Cloner le projet :**
-   ```bash
-   git clone [https://github.com/theophile123/Projet-MI-A.git]
-   cd Projet-MI-A
-   ```
+```bash
+git clone [https://github.com/theophile123/Projet-MI-A.git]
+cd Projet-MI-A
+```
 
 2. **Compiler le programme :**
 ```bash
