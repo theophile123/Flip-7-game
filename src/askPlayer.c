@@ -70,7 +70,7 @@ void initPlayers(int NbPlayers, Player* tab){
         (tab+i)->score = 0;                             // init the score
 
         for(int j=0; j<7; j++){
-            (tab+i)->hand[j] = -1;                      // init the hand
+            (tab+i)->hand[j] = " ";                      // init the hand
         }
 
         (tab+i)->moveBack = 0;                          // init the moveBack
