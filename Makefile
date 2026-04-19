@@ -17,17 +17,6 @@ all: $(TARGET)
 $(TARGET): $(OBJS)
 	$(CC) $(OBJS) -o $(TARGET)
 
-	Symboles
-
-	Pour trouver les définitions et les références des fonctions et autres symboles de ce fichier, cliquez sur un symbole ci-dessous ou dans le code.
-
-
-	r
-	R
-	fonction
-	demanderNumberPlayers
-	fonction
-	initPlayers
 # Pattern rule: build .o from .c
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@

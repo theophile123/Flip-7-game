@@ -31,7 +31,7 @@ int All_card(Card** all_card){                           //She creates the 19 ca
     return 0;
 }
 
-int Deck(Card all_card[], Card** deck){              //She creates one deck of size 85 cards with all types of cards
+int Deck(Card all_card[], Card** deck){              //creates one deck of size 85 cards with all types of cards
     int sommme_nbe, i;
     (*deck) = malloc(sizeof(Card)*85);
     if ((*deck) == NULL){

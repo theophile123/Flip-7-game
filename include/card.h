@@ -1,6 +1,8 @@
 #ifndef CARD_H
 #define CARD_H
 
+#include "player.h"
+
 typedef struct{
     int value; // data use for calculs
     char display[4]; // data use for display 

@@ -7,8 +7,8 @@
 
 int main(){
 
-	Card* all_card = NULL;                      // tab 19 types cards
-	Card* deck = NULL;                         // tab deck
+	Card* all_card = NULL;                      // array 19 types cards
+	Card* deck = NULL;                         // array deck
 
     int nbPlayers = askNumberPlayers();
     
@@ -21,7 +21,8 @@ int main(){
 
 	All_card(&all_card);                    // Creates the 19 cards
 	Deck(all_card, &deck);					// Creates the deck
-	PrintDeckTest(deck);                    // function print test
+	
+	//PrintDeckTest(deck);                    // function print test
 	
 	game(1, deck, nbPlayers, players);
 
