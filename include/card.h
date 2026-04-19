@@ -1,0 +1,13 @@
+#ifndef CARD_H
+#define CARD_H
+
+typedef struct{
+    int value; // data use for calculs
+    char display[4]; // data use for display 
+}Card;
+
+int All_card(Card* all_card);
+
+int Deck(Card all_card[], Card* deck);  // DECKKKK
+
+#endif
