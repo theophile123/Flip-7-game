@@ -6,9 +6,11 @@ typedef struct{
     char display[4]; // data use for display 
 }Card;
 
-int All_card(Card* all_card);
+int All_card(Card** all_card);
 
-int Deck(Card all_card[], Card* deck);  // DECKKKK
+int Deck(Card all_card[], Card** deck);  // DECKKKK
+
+void PrintDeckTest(Card *deck); // just for test
 
 void game(int nbDeck, Card* deck, int nbPlayers, Player* player);
 

@@ -1,12 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
+
 #include "player.h"
 #include "card.h"
 
 
-
 int main(){
 
+	Card* all_card = NULL;                      // tab 19 types cards
+	Card* deck = NULL;                         // tab deck
 
     int nbPlayers = askNumberPlayers();
     
@@ -17,6 +19,10 @@ int main(){
 	}
     initPlayers(nbPlayers, players);
 
+	All_card(&all_card);                    // Creates the 19 cards
+	Deck(all_card, &deck);					// Creates the deck
+	PrintDeckTest(deck);                    // function print test
+	
 	game(1, deck, nbPlayers, players);
 
 	free(players);
