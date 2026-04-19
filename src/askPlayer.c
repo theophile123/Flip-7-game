@@ -65,14 +65,12 @@ void initPlayers(int NbPlayers, Player* tab){
        
         } while(1);
 
-        printf("%s", (tab+i)->pseudo);
-
         (tab+i)->gameScore = 0;                             // init the game score
 
         (tab+i)->setScore = 0;                              // init the set score
 
         for(int j=0; j<7; j++){
-            (tab+i)->hand[j] = ' ';                      // init the hand
+            (tab+i)->hand[j] = " ";                      // init the hand
         }
 
         (tab+i)->nbCards = 0;                           // init the number of cards

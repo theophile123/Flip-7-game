@@ -10,4 +10,6 @@ int All_card(Card* all_card);
 
 int Deck(Card all_card[], Card* deck);  // DECKKKK
 
+void game(int nbDeck, Card* deck, int nbPlayers, Player* player);
+
 #endif

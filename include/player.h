@@ -5,7 +5,7 @@ typedef struct{
     char pseudo[50];
     int gameScore;
     int setScore;
-    char hand[7];
+    char* hand[7];
     int nbCards;
     int moveBack;    // 0 (False) : player continue the set | 1 (True) : else
 } Player;   

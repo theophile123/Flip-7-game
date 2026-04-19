@@ -1,22 +1,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "player.h"
+#include "card.h"
 
 
 
 int main(){
 
 
-    int n = askNumberPlayers();
+    int nbPlayers = askNumberPlayers();
     
-    Player* tab = malloc(sizeof(Player) * n);
-	if(tab == NULL){
+    Player* players = malloc(sizeof(Player) * nbPlayers);
+	if(players == NULL){
 		printf("error allocation\n");			// How to manage that?
 		return 1;
 	}
-    initPlayers(n, tab);
+    initPlayers(nbPlayers, players);
 
-	free(tab);
+	game(1, deck, nbPlayers, players);
+
+	free(players);
     
     return 0;
 }
