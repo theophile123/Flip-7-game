@@ -73,6 +73,8 @@ void initPlayers(int NbPlayers, Player* tab){
             (tab+i)->hand[j] = " ";                      // init the hand
         }
 
+        (tab+i)->nbCards = 0;                           // init the number of cards
+
         (tab+i)->moveBack = 0;                          // init the moveBack
         
     }
