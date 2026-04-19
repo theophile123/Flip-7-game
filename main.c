@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "src/player.h"
+#include "player.h"
 
 
 

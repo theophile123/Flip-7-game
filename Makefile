@@ -1,7 +1,7 @@
 # Compiler and flags
 CC = gcc
 # J'ai retiré le -c et ajouté -I./src pour qu'il trouve toujours tes fichiers .h
-CFLAGS = -Wall -Wextra -Werror -I./src
+CFLAGS = -Wall -Wextra -Werror -I./include
 
 # Executable name
 TARGET = Flip7
