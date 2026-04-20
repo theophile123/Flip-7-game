@@ -23,7 +23,7 @@ int main(){
 
 	int nbDecks = (nbPlayers+11)/12;
 
-    initPlayers(nbPlayers, players);
+    initPlayers(nbPlayers, nbDecks, players);
 
 	All_card(&all_card);                    // Creates the 19 cards
 	Deck(all_card, &deck, nbDecks);					// Creates the deck
@@ -31,10 +31,13 @@ int main(){
 	srand(time(NULL));
 	MixAllCard(deck, nbDecks);                           //Mix Deck
 	
-	PrintDeckTest(deck, nbDecks);                    // function print test
+	//PrintDeckTest(deck, nbDecks);                    // function print test
 	
-	//game(nbDecks, deck, nbPlayers, players);
+	game(nbDecks, deck, nbPlayers, players);
 
+	for(int i = 0; i < nbPlayers ; i++){
+		free(players[i].hand);
+	}
 	free(players);
     
     return 0;

@@ -18,6 +18,6 @@ void PrintDeckTest(Card *deck, int nbDesk); // just for test
 void MixAllCard(Card *deck, int nbDeck);
 
 
-void game(int nbDeck, Card* deck, int nbPlayers, Player* player);
+void game(int nbDecks, Card* deck, int nbPlayers, Player* player);
 
 #endif

@@ -56,28 +56,58 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
 
             player[j].hand[lastCardsPlayer] = deck[*indexDeck].display;
 
+            // display the hand of the player
             printf("\n%s : ", player[j].pseudo);
             for(int card = 0; card < player[j].nbCards ; card++){
-                printf("%s ", player[j].hand[card]);     // display the hand of the player
+                printf("%s ", player[j].hand[card]);     
             }
             printf("\n");
 
-            (*indexDeck)++;
+            
+            // add card value to set score   
+            player[j].setScore += deck[*indexDeck].value;
 
+            // if the card that the player just draw is already in his hand, he lose his score and stop to play the set
             for(int card = 0; card<lastCardsPlayer; card++){
                 if(strcmp(player[j].hand[card], player[j].hand[lastCardsPlayer]) == 0){
-                    printf("Cartes en double !\n");
-                    player[j].setScore = 0;                                     // if the card that the player just draw is already in his hand, he lose his score
-                    player[j].moveBack = 1;                                     // and stop to play the set
-                    player[j].nbCards = 0;
+                    // Make sure is a card number and not a bonus
+                    if(player[j].hand[card][0] >= '0' && player[j].hand[card][0] <= '9'){
+                        printf("Cartes nombre en double ! %s quitte la manche...\n", player[j].pseudo);
+                        player[j].setScore = 0;                                     
+                        player[j].moveBack = 1;                                     
+                        player[j].nbCards = 0;
+                    }
                 }
+            }
+
+
+            (*indexDeck)++;
+            
+            // if the player has 7 number cards different, he win the round of table
+            int countNumberCards = 0;
+            for(int card=0; card < player[j].nbCards; card++){
+                if(player[j].hand[card][0] >= '0' && player[j].hand[card][0] <= '9'){
+                    countNumberCards++;
+                }
+            }
+
+            if(countNumberCards == 7){
+                printf("\n*** Flip 7 ! %s a 7 cartes nombres différentes et gagne la manche ! +15 points bonus***\n", player[j].pseudo);
+                player[j].setScore += 15;
+
+                //force other players to stop the set to finish the set
+                for(int p=0; p < nbPlayers; p++){
+                    player[p].moveBack = 1;
+                }
+                //finish the round of table
+                break;
             }
         }
     }
 
 }
 
-void set(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Player* player){
+void set(int nbCardsDeck, int nbDecks, int* indexDeck, Card* deck, int nbPlayers, Player* player){
 
     // declaration of the variables
     int not_finish = 1;
@@ -111,24 +141,28 @@ void set(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Player* pla
         }
         
     }
-
+    
     // adding the set score to the game score at the end of the set
     for(int p=0; p < nbPlayers ; p++){
         player[p].gameScore += player[p].setScore;
         player[p]. setScore = 0;                           // reset the set score
         player[p].nbCards = 0;                             // reset
         player[p].moveBack = 0;                            // reset
-        for(int j=0; j<14; j++){
+                                   
+        int nbMaxCardsPlayer = 7 + (6*nbDecks);
+        for(int j=0; j<nbMaxCardsPlayer; j++){
             player[p].hand[j] = " ";                       // reset the hand
         }
+
+        printf("\nScore de %s : %d\n", player[p].pseudo, player[p].gameScore);
     }
     
 }
 
-void game(int nbDeck, Card* deck, int nbPlayers, Player* player){
+void game(int nbDecks, Card* deck, int nbPlayers, Player* player){
 
     // declarations of variables
-    int nbCardsDeck = nbDeck * 85;
+    int nbCardsDeck = nbDecks * 85;
     int not_finish = 1;
     int indexDeck = 0;
     int nbSet = 1;
@@ -137,7 +171,7 @@ void game(int nbDeck, Card* deck, int nbPlayers, Player* player){
     while(not_finish){
         printf("\n=================== Manche %d ===================\n\n",nbSet);
         nbSet++;
-        set(nbCardsDeck, &indexDeck, deck, nbPlayers, player);
+        set(nbCardsDeck, nbDecks, &indexDeck, deck, nbPlayers, player);
 
         if(indexDeck == nbCardsDeck){
             not_finish = 0;

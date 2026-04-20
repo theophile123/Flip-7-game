@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "player.h"
 
 
@@ -37,13 +38,13 @@ int askNumberPlayers(){
 }
 
 
-// init players. Arguments : int NbPlayers, Player* tab. Return : tab by ptr 
-void initPlayers(int NbPlayers, Player* tab){
+// init players. Arguments : int nbPlayers, Player* tab. Return : tab by ptr 
+void initPlayers(int nbPlayers, int nbDecks, Player* tab){
 
     int itemsRead;
     char nextChar;
 
-    for(int i=0; i<NbPlayers; i++){
+    for(int i=0; i<nbPlayers; i++){
 
         itemsRead = 0;
 
@@ -51,7 +52,7 @@ void initPlayers(int NbPlayers, Player* tab){
 
             printf("Saisir le pseudo du joueur %d : ",i+1); // fill the pseudo
             
-            itemsRead = scanf("%49s%c", (tab+i)->pseudo, &nextChar); //
+            itemsRead = scanf("%49s%c", tab[i].pseudo, &nextChar); //
 
             if(itemsRead == 2 && nextChar == '\n'){
                 break;
@@ -64,18 +65,28 @@ void initPlayers(int NbPlayers, Player* tab){
             printf("Erreur de saisie (entrer un pseudo sans espace).\n");
        
         } while(1);
+    
+        
+        // init the game score
+        tab[i].gameScore = 0;   
 
-        (tab+i)->gameScore = 0;                             // init the game score
+        // init the set score
+        tab[i].setScore = 0;   
 
-        (tab+i)->setScore = 0;                              // init the set score
+        // init the hand
+        int maxCards = 7 + (6*nbDecks);
 
-        for(int j=0; j<14 ; j++){
-            (tab+i)->hand[j] = " ";                      // init the hand
+        tab[i].hand = malloc(maxCards * sizeof(char*));
+
+        for(int j=0; j<maxCards ; j++){
+            tab[i].hand[j] = " ";                      
         }
+        
+        // init the number of cards
+        tab[i].nbCards = 0;  
 
-        (tab+i)->nbCards = 0;                           // init the number of cards
-
-        (tab+i)->moveBack = 0;                          // init the moveBack
+        // init the moveBack
+        tab[i].moveBack = 0;                          
         
     }
 }

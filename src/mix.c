@@ -8,8 +8,6 @@
 void MixAllCard(Card *deck, int nbDeck){
       
 
-      
-      
     for(int i = 84; i > 0; i--){
 
         int i = nbDeck * 84;  
