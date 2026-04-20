@@ -23,6 +23,7 @@ int main(){
 	Deck(all_card, &deck);					// Creates the deck
 	
 	MixAllCard(deck);                           //Mix Deck
+	
 	//PrintDeckTest(deck);                    // function print test
 	
 	game(1, deck, nbPlayers, players);

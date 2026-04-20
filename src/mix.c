@@ -1,7 +1,7 @@
-#include<stdio.h>
-#include<stdlib.h>
-#include<time.h>
-#include<card.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <card.h>
 
 
 void MixAllCard(Card *deck){
