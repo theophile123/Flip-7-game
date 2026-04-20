@@ -14,7 +14,9 @@ int Deck(Card all_card[], Card** deck);  // DECKKKK
 
 void PrintDeckTest(Card *deck); // just for test
 
+
 void MixAllCard(Card *deck);
+
 
 void game(int nbDeck, Card* deck, int nbPlayers, Player* player);
 
