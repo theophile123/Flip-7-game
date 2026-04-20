@@ -12,7 +12,7 @@ int All_card(Card** all_card);
 
 int Deck(Card all_card[], Card** deck, int nbDeck);  // DECKKKK
 
-void PrintDeckTest(Card *deck); // just for test
+void PrintDeckTest(Card *deck, int nbDesk); // just for test
 
 
 void MixAllCard(Card *deck, int nbDeck);

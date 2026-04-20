@@ -6,58 +6,85 @@
 #include "card.h"
 #define SIZE_CARD 19
 
-int All_card(Card** all_card){                           //She creates the 19 cards in the tab
+// create the 19 different cards
+int All_card(Card** all_card){                           
 
+    // allocation
     *all_card = malloc(sizeof(Card)*SIZE_CARD); 
+
+    // management error --> DO LATER
     if ((*all_card) == NULL){
         printf("Error\n");
-        return -1;                                       // error  --> DO LATER
+        return -1;                                    
     }
 
-    for (int i = 0; i < 13; i ++){                      // 13 because 13 is number of basic cards
+    // Creation of the 13 basic cards
+    for (int i = 0; i < 13; i ++){                      
        (*all_card)[i].value = i;
-       sprintf((*all_card)[i].display, "%d", i);        // convert int in char
+       sprintf((*all_card)[i].display, "%d", i);        // int -> char
     }
 
-    (*all_card)[13].value = 20;                        // = x2 , define later ; number 13 == "x2"
+    // Creation of the "x2" card, define later ; number 13 == "x2"
+    (*all_card)[13].value = 20;                        
     strcpy((*all_card)[13].display, "x2");
 
 
-    for (int i = 14; i < 19; i ++){                  // 14 to 19 specialize cards
+    // Creation of the special cards (14 to 19)
+    for (int i = 14; i < 19; i ++){                  
        (*all_card)[i].value = (i - 13) * 2;          // +2, +4, ... , +10
        (*all_card)[i].display[0] =  '+';
-        sprintf(&(*all_card)[i].display[1], "%d", (*all_card)[i].value);     // convert int in char
+        sprintf(&(*all_card)[i].display[1], "%d", (*all_card)[i].value);     // int <-> char
     }
 
     return 0;
 }
 
-int Deck(Card all_card[], Card** deck, int nbDeck){              //creates one deck of size 85 cards with all types of cards
-    int sommme_nbe, i;
-    (*deck) = malloc(sizeof(Card)*85*nbDeck);
-    if ((*deck) == NULL){
+// create a deck of (nbDeck*85) cards
+int Deck(Card all_card[], Card** deck, int nbDeck){
+
+    // allocation 
+    (*deck) = malloc(sizeof(Card) * 85 * nbDeck);
+    
+    // error management --> DO LATER
+    if (*deck == NULL){
         printf("Error\n");
-        return -1;                                  // error  --> DO LATER
+        return -1; 
     }
-    (*deck)[0] = all_card[0];
-                                                    // fill the array with basics cards
-    for(i = 1; i <= 12; i++){
-        sommme_nbe = (i*(i + 1))/2 - i;             // formula : n(n+1) / 2 - n = 1 + 2 + 3 + ... + 12 - 12;
-        for(int y = 1; y <= i; y ++){
-            (*deck)[sommme_nbe + y] = all_card[i];
+
+    int index = 0;
+
+    // loop of numbers deck
+    for(int d = 0; d < nbDeck; d++){
+
+        // card 0
+        (*deck)[index] = all_card[0];
+        index++;
+
+        // Cards 1 to 12
+        for(int i = 1; i <= 12; i++){
+            for(int y = 0; y < i; y++){
+                (*deck)[index] = all_card[i];
+                index++;
+            }
+        }
+
+        // Special cards
+        for (int b = 13; b < 19; b++){
+            (*deck)[index] = all_card[b];
+            index++;
         }
     }
 
-                                                    // fill the array with specializes cards
-    for (int b = (sommme_nbe + i); b < (sommme_nbe + i + 6); b ++){
-        (*deck)[b] = all_card[b - sommme_nbe - i + 13];
-    }
     return 0;
 }
 
-void PrintDeckTest(Card *deck){
+void PrintDeckTest(Card *deck, int nbDeck){
+    
     printf("PRINT OF DECK \n \n");
-	for (int i = 0; i < 85; i ++){
+
+    int maxCard = nbDeck * 85;
+	
+    for (int i = 0; i < maxCard; i++){
 		printf("(Card [%s] ) : ", deck[i].display);
 		printf("value %d\n", deck[i].value);
 	}

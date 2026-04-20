@@ -1,2 +1,5 @@
-/*.o
+*.o
+src/*.o
+
+Flip7
 /app
