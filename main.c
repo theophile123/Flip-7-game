@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-
+#include<time.h>
 #include "player.h"
 #include "card.h"
 
@@ -22,6 +22,7 @@ int main(){
 	All_card(&all_card);                    // Creates the 19 cards
 	Deck(all_card, &deck);					// Creates the deck
 	
+	srand(time(NULL));
 	MixAllCard(deck);                           //Mix Deck
 	//PrintDeckTest(deck);                    // function print test
 	
