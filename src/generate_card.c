@@ -9,7 +9,7 @@
 int All_card(Card** all_card){                           
 
     // allocation
-    *all_card = malloc(sizeof(Card)*SIZE_CARD); 
+    *all_card = malloc(sizeof(Card)*SIZE_CARD);  
 
     // management error --> DO LATER
     if ((*all_card) == NULL){
@@ -32,7 +32,7 @@ int All_card(Card** all_card){
     for (int i = 14; i < 19; i ++){                  
        (*all_card)[i].value = (i - 13) * 2;          // +2, +4, ... , +10
        (*all_card)[i].display[0] =  '+';
-        sprintf(&(*all_card)[i].display[1], "%d", (*all_card)[i].value);     // int <-> char
+        sprintf(&(*all_card)[i].display[1], "%d", (*all_card)[i].value);     // int -> char
     }
 
     return 0;

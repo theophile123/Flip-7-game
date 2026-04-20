@@ -31,9 +31,9 @@ int main(){
 	srand(time(NULL));
 	MixAllCard(deck, nbDecks);                           //Mix Deck
 	
-	//PrintDeckTest(deck, nbDecks);                    // function print test
+	PrintDeckTest(deck, nbDecks);                    // function print test
 	
-	game(nbDecks, deck, nbPlayers, players);
+	//game(nbDecks, deck, nbPlayers, players);
 
 	for(int i = 0; i < nbPlayers ; i++){
 		free(players[i].hand);
