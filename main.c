@@ -20,10 +20,10 @@ int main(){
     initPlayers(nbPlayers, players);
 
 	All_card(&all_card);                    // Creates the 19 cards
-	Deck(all_card, &deck);					// Creates the deck
+	Deck(all_card, &deck, 1);					// Creates the deck
 	
 	srand(time(NULL));
-	MixAllCard(deck);                           //Mix Deck
+	MixAllCard(deck, 1);                           //Mix Deck
 	
 	//PrintDeckTest(deck);                    // function print test
 	

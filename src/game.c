@@ -117,7 +117,7 @@ void set(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Player* pla
         player[p]. setScore = 0;                           // reset the set score
         player[p].nbCards = 0;                             // reset
         player[p].moveBack = 0;                            // reset
-        for(int j=0; j<7; j++){
+        for(int j=0; j<14; j++){
             player[p].hand[j] = " ";                       // reset the hand
         }
     }

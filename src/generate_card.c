@@ -10,6 +10,7 @@ int All_card(Card** all_card){                           //She creates the 19 ca
 
     *all_card = malloc(sizeof(Card)*SIZE_CARD); 
     if ((*all_card) == NULL){
+        printf("Error\n");
         return -1;                                       // error  --> DO LATER
     }
 
@@ -31,10 +32,11 @@ int All_card(Card** all_card){                           //She creates the 19 ca
     return 0;
 }
 
-int Deck(Card all_card[], Card** deck){              //creates one deck of size 85 cards with all types of cards
+int Deck(Card all_card[], Card** deck, int nbDeck){              //creates one deck of size 85 cards with all types of cards
     int sommme_nbe, i;
-    (*deck) = malloc(sizeof(Card)*85);
+    (*deck) = malloc(sizeof(Card)*85*nbDeck);
     if ((*deck) == NULL){
+        printf("Error\n");
         return -1;                                  // error  --> DO LATER
     }
     (*deck)[0] = all_card[0];

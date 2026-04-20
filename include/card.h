@@ -10,12 +10,12 @@ typedef struct{
 
 int All_card(Card** all_card);
 
-int Deck(Card all_card[], Card** deck);  // DECKKKK
+int Deck(Card all_card[], Card** deck, int nbDeck);  // DECKKKK
 
 void PrintDeckTest(Card *deck); // just for test
 
 
-void MixAllCard(Card *deck);
+void MixAllCard(Card *deck, int nbDeck);
 
 
 void game(int nbDeck, Card* deck, int nbPlayers, Player* player);

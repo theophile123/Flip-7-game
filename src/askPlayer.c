@@ -69,7 +69,7 @@ void initPlayers(int NbPlayers, Player* tab){
 
         (tab+i)->setScore = 0;                              // init the set score
 
-        for(int j=0; j<7; j++){
+        for(int j=0; j<14 ; j++){
             (tab+i)->hand[j] = " ";                      // init the hand
         }
 
