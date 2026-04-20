@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+
 #include "player.h"
 #include "card.h"
 
@@ -13,21 +14,26 @@ int main(){
     int nbPlayers = askNumberPlayers();
     
     Player* players = malloc(sizeof(Player) * nbPlayers);
+
+	// How to manage that?
 	if(players == NULL){
-		printf("error allocation\n");			// How to manage that?
+		printf("error allocation\n");			
 		return 1;
 	}
+
+	int nbDecks = (nbPlayers+11)/12;
+
     initPlayers(nbPlayers, players);
 
 	All_card(&all_card);                    // Creates the 19 cards
-	Deck(all_card, &deck, 1);					// Creates the deck
+	Deck(all_card, &deck, nbDecks);					// Creates the deck
 	
 	srand(time(NULL));
-	MixAllCard(deck, 1);                           //Mix Deck
+	MixAllCard(deck, nbDecks);                           //Mix Deck
 	
-	//PrintDeckTest(deck);                    // function print test
+	PrintDeckTest(deck, nbDecks);                    // function print test
 	
-	game(1, deck, nbPlayers, players);
+	//game(nbDecks, deck, nbPlayers, players);
 
 	free(players);
     
