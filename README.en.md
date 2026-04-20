@@ -2,7 +2,7 @@
 
 *(🇫🇷 [Lire cette documentation en français](README.md))*
 
-Welcome to **FlipTech**! This project is a C-language adaptation of the card game ; Flip7, designed to be played directly in your terminal.
+Welcome to **FlipTech**! This project is a C-language adaptation of the card game Flip7, designed to be played directly in your terminal.
 
 ## ✨ Features
 
@@ -20,7 +20,7 @@ To compile and run this game, you will need:
 
 1. **Clone the project:**
 ```bash
-git clone [https://github.com/theophile123/Projet-MI-A.git]
+git clone https://github.com/theophile123/Projet-MI-A.git
 cd Projet-MI-A
 ```
 
