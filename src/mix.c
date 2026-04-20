@@ -5,11 +5,17 @@
 
 
 
-void MixAllCard(Card *deck){
+void MixAllCard(Card *deck, int nbDeck){
       
+
       
       
       for(int i = 84; i > 0; i--){
+
+    int i = nbDeck * 84;  
+
+      for( i=i ; i > 0; i--){
+
          int j = rand() % (i + 1); // swap
          Card tmp = deck[i];
          deck[i] = deck[j];
