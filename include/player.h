@@ -1,13 +1,15 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+#include "card.h"
+
 #define MAX_CARDS(decks) (7+(6*(decks)))
 
 typedef struct{
     char pseudo[50];
     int gameScore;
     int setScore;
-    char** hand;
+    Card** hand;
     int nbCards;
     int isEliminated;    // 0 (False) : player continue the set | 1 (True) : else
 } Player;   

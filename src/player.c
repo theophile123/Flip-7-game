@@ -103,10 +103,10 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
         // init the hand
         int maxCards = MAX_CARDS(nbDecks);
 
-        tab[i].hand = malloc(maxCards * sizeof(char*));
+        tab[i].hand = malloc(maxCards * sizeof(Card*));
 
-        for(int j=0; j<maxCards ; j++){
-            tab[i].hand[j] = " ";                      
+        for(int j = 0; j < maxCards ; j++){
+            tab[i].hand[j] = NULL;                      
         }
         
         // init the number of cards

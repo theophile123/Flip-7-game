@@ -6,10 +6,10 @@ int checkFlip7(Player p){
     int countNumberCards = 0;
             
     for(int card = 0; card < p.nbCards; card++){
-        char* currentCard = p.hand[card];
+        Card* currentCard = p.hand[card];
 
         // Count to know if the player has made a flip7 
-        if(currentCard[0] >= '0' && currentCard[0] <= '9'){
+        if(currentCard->type == 0){
             countNumberCards++;
         }
     }
@@ -30,16 +30,16 @@ int scoreCalculation(Player p){
 
     // Browse the current player's hand
     for(int c = 0; c < p.nbCards; c++){
-        char* currentCard = p.hand[c];
+        Card* currentCard = p.hand[c];
 
-        if(currentCard[0] >= '0' && currentCard[0] <= '9'){
-            sumNumbers += atoi(currentCard); 
+        if(currentCard->type == 0){
+            sumNumbers += currentCard->value; 
             countNumberCards++;
         }
-        else if(currentCard[0] == '+'){
-            sumBonus += atoi(currentCard); 
+        else if(currentCard->type == 1){
+            sumBonus += currentCard->value; 
         }
-        else if(currentCard[0] == 'x'){
+        else if(currentCard->type == 2){
             multiplier *= 2; 
         }
     }
