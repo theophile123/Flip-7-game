@@ -5,7 +5,7 @@
 void displayPlayerHand(Player p){
     printf("\n%s : ", p.pseudo);
             for(int card = 0; card < p.nbCards ; card++){
-                printf("%s ", p.hand[card]);     
+                printf("%s ", p.hand[card]->display);     
             }
             printf("\n");
 }

@@ -20,11 +20,13 @@ int initAllCard(Card** all_card){
     for (int i = 0; i < 13; i ++){                      
        (*all_card)[i].value = i;
        sprintf((*all_card)[i].display, "%d", i);        // int -> char
+       (*all_card)[i].type = 0;
     }
 
     // Creation of the "x2" card, define later ; number 13 == "x2"
     (*all_card)[13].value = 20;                        
     strcpy((*all_card)[13].display, "x2");
+    (*all_card)[13].type = 2;
 
 
     // Creation of the special cards (14 to SIZE_UNIQUE_CARDS)
@@ -32,6 +34,7 @@ int initAllCard(Card** all_card){
        (*all_card)[i].value = (i - 13) * 2;          // +2, +4, ... , +10
        (*all_card)[i].display[0] =  '+';
         sprintf(&(*all_card)[i].display[1], "%d", (*all_card)[i].value);     // int -> char
+        (*all_card)[i].type = 1;
     }
 
     return 0;
@@ -101,8 +104,8 @@ void PrintDeckTest(Card *deck, int nbDeck){
     int maxCard = nbDeck * SIZE_DECK_BASE;
 	
     for (int i = 0; i < maxCard; i++){
-		printf("(Card [%s] ) : ", deck[i].display);
-		printf("value %d\n", deck[i].value);
+		printf("(Card [%s]) : ", deck[i].display);
+		printf("value %d ; type %d\n", deck[i].value, deck[i].type);
 	}
 }
 

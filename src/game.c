@@ -45,7 +45,7 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
 
             // add a card to the player's hand
             player[j].nbCards++;                        
-            player[j].hand[lastCardsPlayer] = deck[*indexDeck].display;
+            player[j].hand[lastCardsPlayer] = &deck[*indexDeck];
             (*indexDeck)++;
 
 
@@ -55,9 +55,9 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
             
             // manage duplicates
             for(int card = 0; card<lastCardsPlayer; card++){
-                if(strcmp(player[j].hand[card], player[j].hand[lastCardsPlayer]) == 0){
+                if(strcmp(player[j].hand[card]->display, player[j].hand[lastCardsPlayer]->display) == 0){
                     // Make sure is a card number and not a bonus
-                    if(player[j].hand[card][0] >= '0' && player[j].hand[card][0] <= '9'){
+                    if(player[j].hand[card]->type == 0){
                         printf("Cartes nombre en double ! %s quitte la manche...\n", player[j].pseudo);                                     
                         player[j].isEliminated = 1;                                     
                         player[j].nbCards = 0;
@@ -98,11 +98,11 @@ void set(int nbCardsDeck, int nbDecks, int* indexDeck, Card* deck, int nbPlayers
     // Init the first card of players
     for(int j=0; j<nbPlayers; j++){                 
     
-        player[j].hand[0] = deck[*indexDeck].display;        
+        player[j].hand[0] = &deck[*indexDeck];        
         player[j].nbCards = 1;                      
         (*indexDeck)++;
 
-        printf("%s : %s\n", player[j].pseudo, player[j].hand[0]);
+        printf("%s : %s\n", player[j].pseudo, player[j].hand[0]->display);
 
     }
 
@@ -149,7 +149,7 @@ void set(int nbCardsDeck, int nbDecks, int* indexDeck, Card* deck, int nbPlayers
         player[p].isEliminated = 0;                            
                                    
         for(int j=0; j < MAX_CARDS(nbDecks); j++){
-            player[p].hand[j] = " ";                       
+            player[p].hand[j] = NULL;                       
         }
 
     }
