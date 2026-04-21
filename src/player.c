@@ -101,7 +101,7 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
         tab[i].setScore = 0;   
 
         // init the hand
-        int maxCards = 7 + (6*nbDecks);
+        int maxCards = MAX_CARDS(nbDecks);
 
         tab[i].hand = malloc(maxCards * sizeof(char*));
 
@@ -112,8 +112,8 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
         // init the number of cards
         tab[i].nbCards = 0;  
 
-        // init the moveBack
-        tab[i].moveBack = 0;                          
+        // init the isEliminated
+        tab[i].isEliminated = 0;                          
         
     }
 }
