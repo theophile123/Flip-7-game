@@ -22,7 +22,7 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
 
             
         // if the player stopped to draw, he stop to play during the whole set
-        if(player[j].moveBack == 1){
+        if(player[j].isEliminated == 1){
             continue;                      
         }
 
@@ -33,7 +33,7 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
 
         // Case where the player stops drawing cards 
         if(rep == 'n' || rep == 'N'){       
-            player[j].moveBack = 1;
+            player[j].isEliminated = 1;
         }
 
 
@@ -59,7 +59,7 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
                     // Make sure is a card number and not a bonus
                     if(player[j].hand[card][0] >= '0' && player[j].hand[card][0] <= '9'){
                         printf("Cartes nombre en double ! %s quitte la manche...\n", player[j].pseudo);                                     
-                        player[j].moveBack = 1;                                     
+                        player[j].isEliminated = 1;                                     
                         player[j].nbCards = 0;
                         break;
                     }
@@ -68,7 +68,7 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
 
 
             // Skip the rest if the player has a duplicate card
-            if(player[j].moveBack == 1){
+            if(player[j].isEliminated == 1){
                 continue;
             }
             
@@ -79,7 +79,7 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
     
                 // Force other players to stop the set to finish the set
                 for(int p=0; p < nbPlayers; p++){
-                    player[p].moveBack = 1;
+                    player[p].isEliminated = 1;
                 }
                 // Finish the round of table
                 break;
@@ -120,7 +120,7 @@ void set(int nbCardsDeck, int nbDecks, int* indexDeck, Card* deck, int nbPlayers
         // As long as at least one person is already playing, the set continue
         not_finish = 0;
         for(int p = 0 ; p < nbPlayers ; p++){
-            if(player[p].moveBack == 0){
+            if(player[p].isEliminated == 0){
                 not_finish = 1;                             
                 break;
             }
@@ -146,10 +146,9 @@ void set(int nbCardsDeck, int nbDecks, int* indexDeck, Card* deck, int nbPlayers
         // Reset for the next set
         player[p]. setScore = 0;                   
         player[p].nbCards = 0;                            
-        player[p].moveBack = 0;                            
+        player[p].isEliminated = 0;                            
                                    
-        int nbMaxCardsPlayer = 7 + (6*nbDecks);
-        for(int j=0; j<nbMaxCardsPlayer; j++){
+        for(int j=0; j < MAX_CARDS(nbDecks); j++){
             player[p].hand[j] = " ";                       
         }
 
@@ -161,7 +160,7 @@ void set(int nbCardsDeck, int nbDecks, int* indexDeck, Card* deck, int nbPlayers
 
 void game(int nbDecks, Card* deck, int nbPlayers, Player* player){
 
-    int nbCardsDeck = nbDecks * 85;
+    int nbCardsDeck = nbDecks * SIZE_DECK_BASE;
     int not_finish = 1;
     int indexDeck = 0;
     int nbSet = 1;

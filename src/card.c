@@ -4,13 +4,11 @@
 
 #include "card.h"
 
-#define SIZE_CARD 19
-
-// create the 19 different cards
-int All_card(Card** all_card){                           
+// create the SIZE_UNIQUE_CARDS different cards
+int initAllCard(Card** all_card){                           
 
     // allocation
-    *all_card = malloc(sizeof(Card)*SIZE_CARD);  
+    *all_card = malloc(sizeof(Card)*SIZE_UNIQUE_CARDS);  
 
     // management error --> DO LATER
     if ((*all_card) == NULL){
@@ -29,8 +27,8 @@ int All_card(Card** all_card){
     strcpy((*all_card)[13].display, "x2");
 
 
-    // Creation of the special cards (14 to 19)
-    for (int i = 14; i < 19; i ++){                  
+    // Creation of the special cards (14 to SIZE_UNIQUE_CARDS)
+    for (int i = 14; i < SIZE_UNIQUE_CARDS; i ++){                  
        (*all_card)[i].value = (i - 13) * 2;          // +2, +4, ... , +10
        (*all_card)[i].display[0] =  '+';
         sprintf(&(*all_card)[i].display[1], "%d", (*all_card)[i].value);     // int -> char
@@ -39,11 +37,11 @@ int All_card(Card** all_card){
     return 0;
 }
 
-// create a deck of (nbDeck*85) cards
-int Deck(Card all_card[], Card** deck, int nbDeck){
+// create a deck of (nbDeck*SIZE_DECK_BASE) cards
+int createDeck(Card all_card[], Card** deck, int nbDeck){
 
     // allocation 
-    (*deck) = malloc(sizeof(Card) * 85 * nbDeck);
+    (*deck) = malloc(sizeof(Card) * SIZE_DECK_BASE * nbDeck);
     
     // error management --> DO LATER
     if (*deck == NULL){
@@ -69,7 +67,7 @@ int Deck(Card all_card[], Card** deck, int nbDeck){
         }
 
         // Special cards
-        for (int b = 13; b < 19; b++){
+        for (int b = 13; b < SIZE_UNIQUE_CARDS; b++){
             (*deck)[index] = all_card[b];
             index++;
         }
@@ -78,11 +76,29 @@ int Deck(Card all_card[], Card** deck, int nbDeck){
     return 0;
 }
 
+void Shuffle(Card *deck, int nbDeck){
+      
+
+    int totalCards = nbDeck * SIZE_DECK_BASE;  
+
+    for( int i = totalCards-1 ; i > 0 ; i--){
+            
+        // new index
+        int j = rand() % (i+1);        
+            
+        // swap
+        Card tmp = deck[i];
+        deck[i] = deck[j];
+        deck[j] = tmp;
+    }
+
+}
+
 void PrintDeckTest(Card *deck, int nbDeck){
     
     printf("PRINT OF DECK \n \n");
 
-    int maxCard = nbDeck * 85;
+    int maxCard = nbDeck * SIZE_DECK_BASE;
 	
     for (int i = 0; i < maxCard; i++){
 		printf("(Card [%s] ) : ", deck[i].display);

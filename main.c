@@ -8,7 +8,7 @@
 
 int main(){
 
-	Card* all_card = NULL;                      // array 19 types cards
+	Card* all_card = NULL;                      // array SIZE_UNIQUE_CARDS types cards
 	Card* deck = NULL;                         // array deck
 
     int nbPlayers = askNumberPlayers();
@@ -25,11 +25,11 @@ int main(){
 
     initPlayers(nbPlayers, nbDecks, players);
 
-	All_card(&all_card);                    // Creates the 19 cards
-	Deck(all_card, &deck, nbDecks);					// Creates the deck
+	initAllCard(&all_card);                    // Creates the SIZE_UNIQUE_CARDS cards
+	createDeck(all_card, &deck, nbDecks);					// Creates the deck
 	
 	srand(time(NULL));
-	MixAllCard(deck, nbDecks);                           //Mix Deck
+	Shuffle(deck, nbDecks);                           //Mix Deck
 	
 	//PrintDeckTest(deck, nbDecks);                    // function print test
 	
