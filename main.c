@@ -39,6 +39,8 @@ int main(){
 		free(players[i].hand);
 	}
 	free(players);
+	free(all_card);
+	free(deck);
     
     return 0;
 }

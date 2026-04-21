@@ -14,5 +14,7 @@ int askNumberPlayers();
 
 void initPlayers(int nbPlayers, int nbDecks, Player* tab);
 
+char askCardPlayer(char* pseudo);
+
 
 #endif

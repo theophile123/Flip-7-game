@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "card.h"
+
 #define SIZE_CARD 19
 
 // create the 19 different cards
