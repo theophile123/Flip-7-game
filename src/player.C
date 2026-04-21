@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+
 #include "player.h"
 
 
@@ -35,6 +36,32 @@ int askNumberPlayers(){
     printf("\n");
 
     return N;
+}
+
+char askCardPlayer(char* pseudo){
+
+    char rep;
+    char nextChar;
+    int itemsRead;
+
+    do{                                                                        
+            printf("\n%s, voulez-vous retirer une carte ? [O/n] : ", pseudo);
+
+            itemsRead = scanf("%c%c", &rep, &nextChar);
+
+            if(itemsRead == 2 && (rep == 'o' || rep == 'O' || rep == 'n' || rep == 'N') && nextChar == '\n'){
+                break;
+            }
+
+            if(nextChar != '\n'){
+                while(getchar() != '\n');
+            }
+
+            printf("Mauvaise saisie. Réessayez :\n");
+
+        } while(1);
+
+        return rep;
 }
 
 
