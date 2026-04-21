@@ -8,9 +8,9 @@
 void MixAllCard(Card *deck, int nbDeck){
       
 
-    int i = nbDeck * 84;  
+    int totalCards = nbDeck * 85;  
 
-    for( i=i ; i >= 0 ; i--){
+    for( int i = totalCards-1 ; i > 0 ; i--){
             
         // new index
         int j = rand() % (i+1);        
