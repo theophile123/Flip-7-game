@@ -2,12 +2,40 @@
 
 *(🇬🇧 [Read this documentation in English](README.en.md))*
 
-Bienvenue dans **FlipTech** ! Ce projet est une adaptation en langage C du jeu de cartes Flip7, conçue pour être jouée directement dans votre terminal.
+Bienvenue dans **FlipTech** ! Ce projet est une adaptation en langage C du jeu de cartes **Flip7**, conçue pour être jouée directement dans votre terminal.
 
 ## ✨ Fonctionnalités
 
-* **Multijoueur local :** Jouable de 2 à X joueurs.
-* **Interface Intuitive :** Affichage clair des scores et des mains des joueurs dans la console.
+* **Multijoueur sans limite :** Jouez de 2 à X joueurs ! Le jeu s'adapte intelligemment et ajoute automatiquement des paquets de cartes supplémentaires si vous êtes nombreux.
+* **Une belle interface visuelle :** Le jeu dispose d'une interface visuelle agréable et utilise des couleurs pour vous aider à repérer vos bonus au premier coup d'œil.
+* **Tableau de bord en temps réel :** Suivez facilement qui est éliminé, qui a passé son tour, et voyez les scores grimper en direct grâce au résumé de la manche.
+* **Arbitre automatique :** Le jeu gère tout pour vous : la distribution, le calcul des combos, et même les égalités en fin de partie !
+* **Installation facile :** Un système automatisé (`Makefile`) est inclus pour que n'importe qui puisse compiler et lancer le jeu en deux commandes.
+
+## 📜 Règles du Jeu
+
+Le but est d'être le premier joueur à atteindre **200 points**.
+
+### Déroulement d'une manche
+1. Chaque joueur commence avec une carte visible.
+2. À votre tour, vous avez deux choix :
+   * **Tirer (o) :** Vous piochez une nouvelle carte.
+   * **S'arrêter (n) :** Vous conservez votre score actuel et attendez la fin de la manche.
+
+### Les Cartes
+* **Chiffres (0 à 12) :** Rapportent leur valeur en points.
+* **Bonus (+2, +4, +6, +8, +10) :** S'ajoutent directement au score total de la manche.
+* **Multiplicateur (x2) :** Double la somme de toutes vos cartes "Chiffres".
+
+### Élimination
+* **Doublon :** Si vous piochez un **Chiffre** que vous possédez déjà, vous perdez la manche et votre score tombe à **0** pour ce tour.
+
+### Flip 7
+* **Flip 7 :** Si vous réussissez à accumuler **7 chiffres différents**, vous gagnez immédiatement la manche avec un **bonus de +15 points**.
+
+### Fin de partie
+* Le jeu s'arrête dès qu'un joueur atteint 200 points ou si la pioche est vide. En cas d'égalité pour la première place, une manche supplémentaire est lancée.
+* Le joueur avec le plus de points gagne la parie.
 
 
 ## 🛠️ Prérequis

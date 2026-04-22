@@ -26,7 +26,6 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
             continue;                      
         }
 
-
         // ask if the player want to draw a card or not
         rep = askCardPlayer(player[j].pseudo);
 

@@ -2,12 +2,40 @@
 
 *(🇫🇷 [Lire cette documentation en français](README.md))*
 
-Welcome to **FlipTech**! This project is a C-language adaptation of the card game Flip7, designed to be played directly in your terminal.
+Welcome to **FlipTech**! This project is a C-language adaptation of the **Flip7** card game, designed to be played directly in your terminal.
 
 ## ✨ Features
 
-* **Local Multiplayer:** Playable from 2 to X players.
-* **Intuitive Interface:** Clear display of scores and player hands in the console.
+* **Unlimited Multiplayer:** Play with 2 to X players! The game intelligently adapts and automatically adds extra decks if there are many players.
+* **Beautiful Visual Interface:** The game features a pleasant visual interface and uses colors to help you spot your bonuses at a glance.
+* **Real-Time Dashboard:** Easily track who is eliminated, who has passed their turn, and watch scores climb live thanks to the round summary.
+* **Automatic Referee:** The game handles everything for you: dealing, calculating combos, and even end-game ties!
+* **Easy Setup:** An automated system (`Makefile`) is included so anyone can compile and launch the game in two commands.
+
+## 📜 Game Rules
+
+The goal is to be the first player to reach **200 points**.
+
+### How a round works
+1. Each player starts with one visible card.
+2. On your turn, you have two choices:
+   * **Hit (o):** You draw a new card.
+   * **Stand (n):** You keep your current score and wait for the end of the round.
+
+### The Cards
+* **Numbers (0 to 12):** Worth their face value in points.
+* **Bonus (+2, +4, +6, +8, +10):** Added directly to the total score of the round.
+* **Multiplier (x2):** Doubles the sum of all your "Number" cards.
+
+### Elimination
+* **Duplicate:** If you draw a **Number** that you already have, you lose the round and your score drops to **0** for this turn.
+
+### Flip 7
+* **Flip 7:** If you manage to collect **7 different numbers**, you immediately win the round with a **+15 point bonus**.
+
+### End of Game
+* The game ends as soon as a player reaches 200 points or if the deck is empty. In case of a tie for first place, an additional round is launched.
+* The player with the most points wins the game.
 
 ## 🛠️ Prerequisites
 
