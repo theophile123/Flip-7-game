@@ -13,3 +13,7 @@ void displayPlayerHand(Player p){
 void displayScore(Player p){
     printf("\nScore de %s : %d\n", p.pseudo, p.gameScore);
 }
+
+void displayWinner(Player winner){
+    printf("\n%s gagne la partie avec %d points !\n", winner.pseudo, winner.gameScore);
+}

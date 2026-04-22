@@ -54,3 +54,45 @@ int scoreCalculation(Player p){
 
     return score;
 }
+
+int tie(Player* player, int nbPlayers){
+
+    int maxScore = player[0].gameScore;
+    int indexWinner = 0;
+
+    for(int p = 1 ; p < nbPlayers ; p++){
+        if(player[p].gameScore > maxScore){
+            maxScore = player[p].gameScore;
+            indexWinner = p;
+        }
+    }
+
+
+    for(int p = 0 ; p < nbPlayers ; p++){
+        
+        if(p == indexWinner){
+            continue;
+        }
+
+        if(player[p].gameScore == maxScore){
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
+Player winner(Player* player, int nbPlayers){
+
+    int maxScore = player[0].gameScore;
+    int indexWinner = 0;
+
+    for(int p = 1 ; p < nbPlayers ; p++){
+        if(player[p].gameScore > maxScore){
+            maxScore = player[p].gameScore;
+            indexWinner = p;
+        }
+    }
+
+    return player[indexWinner];
+}

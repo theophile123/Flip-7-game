@@ -36,6 +36,8 @@ int main(){
 	
 	game(nbDecks, deck, nbPlayers, players);
 
+
+	// free allocations
 	for(int i = 0; i < nbPlayers ; i++){
 		free(players[i].hand);
 	}

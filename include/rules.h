@@ -8,4 +8,8 @@ int checkFlip7(Player p);
 
 int scoreCalculation(Player p);
 
+int tie(Player* player, int nbPlayers);
+
+Player winner(Player* player, int NbPlayers);
+
 #endif

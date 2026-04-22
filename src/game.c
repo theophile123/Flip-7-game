@@ -177,15 +177,27 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player){
         }
 
         for(int p = 0; p < nbPlayers ; p++){
+
             if(player[p].gameScore >= 200){
-                not_finish = 0;
-                break;
+
+                if(tie(player, nbPlayers) == 1){
+                    printf("Egalité parfaite pour la première place ! Nouvelle manche pour départager !\n");
+                    break;
+                }
+
+                else{
+                    not_finish = 0;
+                    break;
+                }
             }
         }
     }
     // End of the game
 
     printf("\n=============== Fin de la partie ================\n");
+
+    Player winnerGame = winner(player, nbPlayers);
+    displayWinner(winnerGame);
 
     
 

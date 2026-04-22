@@ -7,4 +7,6 @@ void displayPlayerHand(Player p);
 
 void displayScore(Player p);
 
+void displayWinner(Player winner);
+
 #endif
