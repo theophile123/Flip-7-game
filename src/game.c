@@ -96,7 +96,12 @@ void set(int nbCardsDeck, int nbDecks, int* indexDeck, Card* deck, int nbPlayers
     int not_finish = 1;
     
     // Init the first card of players
-    for(int j=0; j<nbPlayers; j++){                 
+    for(int j=0; j<nbPlayers; j++){
+        
+        if(*indexDeck == nbCardsDeck){
+            printf("\nPlus de cartes !\n");
+            break;
+        }
     
         player[j].hand[0] = &deck[*indexDeck];        
         player[j].nbCards = 1;                      
@@ -196,9 +201,14 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player){
 
     printf("\n=============== Fin de la partie ================\n");
 
-    Player* winnerGame = winner(player, nbPlayers);
-    displayWinner(winnerGame);
+    if(tie(player, nbPlayers) == 1) {
+        printf("\nMATCH NUL ! Le paquet est vide et les meilleurs joueurs sont a égalité !\n");
+    } 
+    else {
 
+        Player* winnerGame = winner(player, nbPlayers);
+        displayWinner(winnerGame);
+    }
     
 
 }
