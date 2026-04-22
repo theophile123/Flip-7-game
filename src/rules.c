@@ -2,11 +2,11 @@
 
 #include "rules.h"
 
-int checkFlip7(Player p){
+int checkFlip7(Player* p){
     int countNumberCards = 0;
             
-    for(int card = 0; card < p.nbCards; card++){
-        Card* currentCard = p.hand[card];
+    for(int card = 0; card < p->nbCards; card++){
+        Card* currentCard = p->hand[card];
 
         // Count to know if the player has made a flip7 
         if(currentCard->type == 0){
@@ -21,7 +21,7 @@ int checkFlip7(Player p){
     return 0;
 }
 
-int scoreCalculation(Player p){
+int scoreCalculation(Player* p){
     int score = 0;
     int sumNumbers = 0;
     int sumBonus = 0;
@@ -29,8 +29,8 @@ int scoreCalculation(Player p){
     int countNumberCards = 0;
 
     // Browse the current player's hand
-    for(int c = 0; c < p.nbCards; c++){
-        Card* currentCard = p.hand[c];
+    for(int c = 0; c < p->nbCards; c++){
+        Card* currentCard = p->hand[c];
 
         if(currentCard->type == 0){
             sumNumbers += currentCard->value; 
@@ -82,7 +82,7 @@ int tie(Player* player, int nbPlayers){
     return 0;
 }
 
-Player winner(Player* player, int nbPlayers){
+Player* winner(Player* player, int nbPlayers){
 
     int maxScore = player[0].gameScore;
     int indexWinner = 0;
@@ -94,5 +94,5 @@ Player winner(Player* player, int nbPlayers){
         }
     }
 
-    return player[indexWinner];
+    return &player[indexWinner];
 }

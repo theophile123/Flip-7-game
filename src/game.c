@@ -50,7 +50,7 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
 
 
             // display the hand of the player
-            displayPlayerHand(player[j]);
+            displayPlayerHand(&player[j]);
             
             
             // manage duplicates
@@ -74,7 +74,7 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
             
             
             // Verification of flip7
-            if(checkFlip7(player[j]) == 1){
+            if(checkFlip7(&player[j]) == 1){
                 printf("\n*** Flip 7 ! %s a 7 cartes nombres différentes et gagne la manche ! +15 points bonus***\n", player[j].pseudo);
     
                 // Force other players to stop the set to finish the set
@@ -135,13 +135,13 @@ void set(int nbCardsDeck, int nbDecks, int* indexDeck, Card* deck, int nbPlayers
     // Browse players
     for(int p=0; p < nbPlayers ; p++){
 
-        player[p].setScore = scoreCalculation(player[p]);
+        player[p].setScore = scoreCalculation(&player[p]);
 
         // Adding to the global score
         player[p].gameScore += player[p].setScore;
         
         // Display score
-        displayScore(player[p]);
+        displayScore(&player[p]);
 
         // Reset for the next set
         player[p]. setScore = 0;                   
@@ -196,7 +196,7 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player){
 
     printf("\n=============== Fin de la partie ================\n");
 
-    Player winnerGame = winner(player, nbPlayers);
+    Player* winnerGame = winner(player, nbPlayers);
     displayWinner(winnerGame);
 
     

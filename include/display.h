@@ -3,10 +3,10 @@
 
 #include "player.h"
 
-void displayPlayerHand(Player p);
+void displayPlayerHand(Player* p);
 
-void displayScore(Player p);
+void displayScore(Player* p);
 
-void displayWinner(Player winner);
+void displayWinner(Player* winner);
 
 #endif

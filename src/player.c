@@ -104,6 +104,10 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
         int maxCards = MAX_CARDS(nbDecks);
 
         tab[i].hand = malloc(maxCards * sizeof(Card*));
+        if (tab[i].hand == NULL) {
+            printf("Erreur critique : Plus de RAM disponible pour le joueur %d.\n", i);
+            exit(1);
+        }
 
         for(int j = 0; j < maxCards ; j++){
             tab[i].hand[j] = NULL;                      

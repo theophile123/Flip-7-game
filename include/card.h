@@ -14,8 +14,8 @@ int initAllCard(Card** all_card);
 
 int createDeck(Card all_card[], Card** deck, int nbDeck);  // DECKKKK
 
-void PrintDeckTest(Card *deck, int nbDesk); // just for test
+void PrintDeckTest(Card* deck, int nbDesk); // just for test
 
-void Shuffle(Card *deck, int nbDeck);
+void Shuffle(Card* deck, int nbDeck);
 
 #endif
