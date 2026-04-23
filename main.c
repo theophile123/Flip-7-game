@@ -27,27 +27,34 @@ int main(){
 
     initPlayers(nbPlayers, nbDecks, players);
 
+	
 	// Creates the SIZE_UNIQUE_CARDS cards
-	if(initAllCard(&all_card) == -1 || createDeck(all_card, &deck, nbDecks) == -1){
-		printf("Erreur critique : allocation des cartes impossible. Arrêt du jeu.\n");
-
-		// free all allocations
-		for(int i = 0; i < nbPlayers ; i++) {
-            if(players[i].hand != NULL){
-				 free(players[i].hand);
-			}
+	all_card = initAllCard();
+    if(all_card == NULL){
+		printf("Erreur critique : allocation des cartes uniques impossible.\n");
+        for(int i = 0; i < nbPlayers ; i++) {
+			if(players[i].hand != NULL){
+				free(players[i].hand);
+			} 
         }
         free(players);
-        if(all_card != NULL){
-			free(all_card);
-		}
-        if(deck != NULL){
-			free(deck);
-		} 
-        
         return EXIT_FAILURE;
-	}					
+    }
 	
+	// Creates the deck
+	deck = createDeck(all_card, nbDecks);
+	if(deck == NULL){
+        printf("Erreur critique : allocation du paquet impossible.\n");
+        for(int i = 0; i < nbPlayers ; i++) {
+            if(players[i].hand != NULL){
+				free(players[i].hand);
+			} 
+        }
+        free(players);
+        free(all_card); 
+        return EXIT_FAILURE;
+    }
+
 	srand(time(NULL));
 	Shuffle(deck, nbDecks);                           //Mix Deck
 	game(nbDecks, deck, nbPlayers, players);

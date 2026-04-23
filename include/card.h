@@ -10,9 +10,9 @@ typedef struct{
     int type; // 0 = Number ; 1 = Bonus ; 2 = Multiplier
 }Card;
 
-int initAllCard(Card** all_card);
+Card* initAllCard();
 
-int createDeck(Card all_card[], Card** deck, int nbDeck);  // DECKKKK
+Card* createDeck(Card* all_card, int nbDeck);  // DECKKKK
 
 void PrintDeckTest(Card* deck, int nbDesk); // just for test
 
