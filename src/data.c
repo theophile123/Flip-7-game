@@ -4,4 +4,4 @@
 
 #include "data.h"
 
-int Fill_fill();
+int fill_file();

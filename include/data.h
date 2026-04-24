@@ -1,6 +1,6 @@
 #ifndef DATA_H
-#define CARD_H
+#define DATA_H
 
-int Fill_fill();
+int fill_file();
 
 #endif
