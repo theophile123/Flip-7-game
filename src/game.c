@@ -6,6 +6,7 @@
 #include "card.h"
 #include "rules.h"
 #include "display.h"
+#include "data.h"
 
 void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Player* player){
 
@@ -207,6 +208,31 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player){
 
         Player* winnerGame = winner(player, nbPlayers);
         displayWinner(winnerGame);
+    }
+
+    int itemsRead;
+    char save;
+    char nextChar;
+
+    do{
+        printf("\nSouhaitez vous enregistrer les scores de la partie ? [O/n] : ");
+
+        itemsRead = scanf("%c%c", &save, &nextChar);
+
+        if(itemsRead == 2 && (save == 'o' || save == 'O' || save == 'n' || save == 'N') && nextChar == '\n'){
+            break;
+        }
+
+        if(nextChar != '\n'){
+            while(getchar() != '\n');
+        }
+
+        printf("Mauvaise saisie. Réesayez : \n");
+
+    } while(1);
+
+    if (save == 'o' || save == 'O'){
+        fill_file(player, nbPlayers);
     }
     
 
