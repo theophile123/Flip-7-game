@@ -5,7 +5,7 @@
 #include "game.h"
 #include "player.h"
 #include "card.h"
-
+#include "data.h"
 
 int main(){
 
@@ -59,8 +59,7 @@ int main(){
 	Shuffle(deck, nbDecks);                           //Mix Deck
 	game(nbDecks, deck, nbPlayers, players);
 	//PrintDeckTest(deck, nbDecks);                    // function print test
-	
-
+	fill_file(players, nbPlayers);                     // function to save data of game
 
 	// free allocations
 	for(int i = 0; i < nbPlayers ; i++){

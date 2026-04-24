@@ -1,6 +1,7 @@
 #ifndef DATA_H
 #define DATA_H
+#include "player.h"
 
-int fill_file();
+void fill_file(Player* tab, int nbPlayers);
 
 #endif
