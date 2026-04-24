@@ -1,64 +1,79 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-#include <errno.h>
 
 #include "data.h"
 
 // save the score in file .txt 
-void fill_file(Player *tab, int nbPlayers){
-    char save;
+void fill_file(Player* players, int nbPlayers){
+
     char name_file[50];
-    char nextChar;
     int itemsRead;
-    printf("Souhaitez vous enregistrer les scores de la partie ? [o/n] \n");
-    scanf("%c", &save);
+    char nextChar;
 
-    // read what is write by the player
-    if (save == 'o'){
-         do{
-            printf("\n Quel est le nom de votre fichier ? (whitout .txt) :");
-            itemsRead = scanf("%45s%c", name_file, &nextChar);
+    
+    do{
+        printf("\nQuel est le nom de votre fichier ? (sans le .txt) :");
+        itemsRead = scanf("%45s%c", name_file, &nextChar);
 
-            if(itemsRead == 2 && nextChar == '\n'){
-                strcat(name_file, ".txt");
+        if(itemsRead == 2 && nextChar == '\n'){
+            strcat(name_file, ".txt");
+            break;
+        }
+
+        if(nextChar != '\n'){
+            while(getchar() != '\n');
+        }
+
+        printf("Mauvaise saisie. Réessayez :\n");
+
+    } while(1);
+
+    FILE* checkFile = fopen(name_file, "r");
+    char mode[2] = "a"; // By default, mode "a"
+
+    if (checkFile != NULL) {
+        // If checkFile != NULL => file already exist
+        fclose(checkFile);
+        
+        printf("\nLe fichier '%s' existe déjà.\n", name_file);
+        printf("Voulez-vous (a)jouter a la suite ou (e)craser le fichier ? [a/e] : ");
+        
+        char choix;
+        do {
+            itemsRead = scanf("%c%c", &choix, &nextChar);
+            if(itemsRead == 2 && nextChar == '\n' && (choix == 'a' || choix == 'e' || choix == 'A' || choix == 'E')){
                 break;
             }
-
             if(nextChar != '\n'){
                 while(getchar() != '\n');
             }
-
-            printf("Mauvaise saisie. Réessayez :\n");
-
+            printf("Saisie invalide. Tapez 'a' pour ajouter ou 'e' pour écraser : ");
         } while(1);
-        
-        // write in the file
-        FILE *file = NULL;
-        file = fopen(name_file, "a+");
-        // open is okay ?
-        if (file == NULL){
-            printf("Ouverture du fichier impossible\n");
-            printf("code d'erreur = %d \n", errno );
-            printf("Message d'erreur = %s \n", strerror(errno) );
-            exit(1);
-        }
 
-        fputs("\n", file);
-        fputs("||||||||   SCORE DE LA PARTIE   ||||||||",file);
-
-        for (int i = 0; i < nbPlayers; i ++){
-            fputs("\n", file);
-            if (EOF == fputs(tab[i].pseudo, file)){
-                printf("error for write \n");
-            }
-            if (EOF == fprintf(file," : score = %d", tab[i].gameScore)){
-               printf("error for write \n");
-           }
+        if (choix == 'e') {
+            mode[0] = 'w';
         }
-        fputs("\n", file);
-        fclose(file);
-        printf("Sauvegarde de la partie réussie dans \n");
     }
+        
+    // write in the file
+    FILE* file = NULL;
+    file = fopen(name_file, mode);
+    
+    if (file == NULL){
+        printf("Ouverture du fichier impossible\n");
+        return;
+    }
+
+    fputs("||||||||   SCORE DE LA PARTIE   ||||||||\n\n",file);
+
+    for (int i = 0 ; i < nbPlayers ; i++){
+        if (fprintf(file,"%s : %d points\n", players[i].pseudo, players[i].gameScore) == EOF){
+            printf("Erreur lors de l'écriture dans le fichier\n");
+            return;
+        }
+    }
+
+    fclose(file);
+    printf("Sauvegarde de la partie réussie dans %s\n\n", name_file);
 }
 
