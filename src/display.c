@@ -4,7 +4,7 @@
 #include "rules.h"
 
 void displayPlayerHand(Player* player){
-    printf("\n %s, c'est à ton tour ! Voici ta main :\n\n", player->pseudo);
+    printf("\n %s, c'est à ton tour ! Voici ta main :\n\n", player->username);
     printf("\n");
             
     for(int card = 0; card < player->nbCards; card++){
@@ -32,11 +32,11 @@ void displayPlayerHand(Player* player){
 }
 
 void displayScore(Player* p){
-    printf("\nScore de %s : %d\n", p->pseudo, p->gameScore);
+    printf("\nScore de %s : %d\n", p->username, p->gameScore);
 }
 
 void displayWinner(Player* winner){
-    printf("\n%s gagne la partie avec %d points !\n", winner->pseudo, winner->gameScore);
+    printf("\n%s gagne la partie avec %d points !\n", winner->username, winner->gameScore);
 }
 
 void displayMenu(){

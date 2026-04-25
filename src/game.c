@@ -38,7 +38,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
         }
 
         // ask if the player want to draw a card or not
-        rep = askCardPlayer(player[j].pseudo);
+        rep = askCardPlayer(player[j].username);
 
 
         // Case where the player stops drawing cards 
@@ -69,7 +69,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
                 if(strcmp(player[j].hand[card]->display, player[j].hand[lastCardsPlayer]->display) == 0){
                     // Make sure is a card number and not a bonus
                     if(player[j].hand[card]->type == 0){
-                        printf("Cartes nombre en double ! %s quitte la manche...\n", player[j].pseudo);                                     
+                        printf("Cartes nombre en double ! %s quitte la manche...\n", player[j].username);                                     
                         player[j].isEliminated = 1;                                     
                         player[j].nbCards = 0;
                         break;
@@ -86,7 +86,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             
             // Verification of flip7
             if(checkFlip7(&player[j]) == 1){
-                printf("\n*** Flip 7 ! %s a 7 cartes nombres différentes et gagne la manche ! +15 points bonus***\n", player[j].pseudo);
+                printf("\n*** Flip 7 ! %s a 7 cartes nombres différentes et gagne la manche ! +15 points bonus***\n", player[j].username);
     
                 // Force other players to stop the set to finish the set
                 for(int p=0; p < nbPlayers; p++){

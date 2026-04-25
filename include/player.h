@@ -6,7 +6,7 @@
 #define MAX_CARDS(decks) (7+(6*(decks)))
 
 typedef struct{
-    char pseudo[50];
+    char username[50];
     int gameScore;
     int setScore;
     Card** hand;
@@ -18,7 +18,7 @@ int askNumberPlayers();
 
 void initPlayers(int nbPlayers, int nbDecks, Player* tab);
 
-char askCardPlayer(char* pseudo);
+char askCardPlayer(char* username);
 
 int askMainMenu();
 

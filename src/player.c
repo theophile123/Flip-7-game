@@ -40,14 +40,14 @@ int askNumberPlayers(){
     return N;
 }
 
-char askCardPlayer(char* pseudo){
+char askCardPlayer(char* username){
 
     char rep;
     char nextChar;
     int itemsRead;
 
     do{                                                                        
-            printf("\n%s, voulez-vous retirer une carte ? [O/n] : ", pseudo);
+            printf("\n%s, voulez-vous retirer une carte ? [O/n] : ", username);
 
             nextChar = '\0'; // For avoid infinity loop
 
@@ -111,15 +111,15 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
         do{
             isDuplicate = 0;
 
-            printf("Saisir le pseudo du joueur %d : ",i+1); // fill the pseudo
+            printf("Saisir le pseudo du joueur %d : ",i+1); // fill the username
 
             nextChar = '\0';
             
-            itemsRead = scanf("%49s%c", tab[i].pseudo, &nextChar); //
+            itemsRead = scanf("%49s%c", tab[i].username, &nextChar); //
 
             if(itemsRead == 2 && nextChar == '\n'){
                 for(int j = 0 ; j < i ; j++){
-                    if(strcmp(tab[i].pseudo, tab[j].pseudo) == 0){
+                    if(strcmp(tab[i].username, tab[j].username) == 0){
                         isDuplicate = 1;
                         break;
                     }

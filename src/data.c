@@ -70,7 +70,7 @@ void fill_file(Player* players, int nbPlayers){
     fputs("||||||||   SCORE DE LA PARTIE   ||||||||\n\n",file);
 
     for (int i = 0 ; i < nbPlayers ; i++){
-        if (fprintf(file,"%s : %d points\n", players[i].pseudo, players[i].gameScore) == EOF){
+        if (fprintf(file,"%s : %d points\n", players[i].username, players[i].gameScore) == EOF){
             printf("Erreur lors de l'écriture dans le fichier\n");
             return;
         }
