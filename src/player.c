@@ -64,35 +64,30 @@ char askCardPlayer(char* pseudo){
         return rep;
 }
 
-int askReplay(){
+int askMainMenu(){
 
-    char rep;
-    char nextChar;
+    int choice = 0;
     int itemsRead;
+    char nextChar;
 
-    do{                                                                        
-            printf("\nVoulez-vous refaire une partie ? [O/n] : ");
+    do {
+        printf("\nQue voulez-vous faire ? (1-3) : ");
+        
+        itemsRead = scanf("%d%c", &choice, &nextChar);
 
-            itemsRead = scanf("%c%c", &rep, &nextChar);
-
-            if(itemsRead == 2 && (rep == 'o' || rep == 'O' || rep == 'n' || rep == 'N') && nextChar == '\n'){
-                break;
-            }
-
-            if(nextChar != '\n'){
-                while(getchar() != '\n');
-            }
-
-            printf("Mauvaise saisie. Réessayez :\n");
-
-        } while(1);
-
-        if(rep == 'o' || rep == 'O'){
-            return 1;
+        if (itemsRead == 2 && nextChar == '\n' && choice >= 1 && choice <= 3) {
+            break;
         }
 
-        return 0;
+        if (nextChar != '\n') {
+            while(getchar() != '\n');
+        }
 
+        printf("Saisie invalide. Veuillez entrer 1, 2 ou 3.\n");
+
+    } while(1);
+
+    return choice;
 }
 
 

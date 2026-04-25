@@ -12,7 +12,7 @@ void fill_file(Player* players, int nbPlayers){
 
     
     do{
-        printf("\nQuel est le nom de votre fichier ? (sans le .txt) :");
+        printf("\nQuel est le nom de votre fichier ? (sans le .txt) : ");
         itemsRead = scanf("%45s%c", name_file, &nextChar);
 
         if(itemsRead == 2 && nextChar == '\n'){

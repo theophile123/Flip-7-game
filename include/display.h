@@ -17,4 +17,8 @@ void displayScore(Player* p);
 
 void displayWinner(Player* winner);
 
+void displayRules();
+
+void displayMenu();
+
 #endif
