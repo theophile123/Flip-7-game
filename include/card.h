@@ -18,4 +18,6 @@ void PrintDeckTest(Card* deck, int nbDesk); // just for test
 
 void Shuffle(Card* deck, int nbDeck);
 
+float* probabilities(Card* AllCards, Card* deck, int* indexDeck, int nbCardsDeck, int* remainingCards);
+
 #endif

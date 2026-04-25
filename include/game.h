@@ -4,6 +4,6 @@
 #include "player.h"
 #include "card.h"
 
-void game(int nbDecks, Card* deck, int nbPlayers, Player* player);
+void game(int nbDecks, Card* deck, int nbPlayers, Player* player, Card* all_card);
 
 #endif

@@ -1,5 +1,3 @@
-#include <stdlib.h>
-
 #include "rules.h"
 
 int checkFlip7(Player* p){

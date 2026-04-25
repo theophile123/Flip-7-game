@@ -98,6 +98,32 @@ void Shuffle(Card *deck, int nbDeck){
 
 }
 
+float* probabilities(Card* AllCards, Card* deck, int* indexDeck, int nbCardsDeck, int* remainingCards){
+
+	float* stats = NULL;
+	
+	float cpt;
+	
+	stats = malloc(SIZE_UNIQUE_CARDS * sizeof(float));
+	
+	if(stats == NULL){
+		return NULL;
+	}
+	
+	for(int j = 0 ; j < SIZE_UNIQUE_CARDS ; j++){
+		cpt = 0;
+		for(int i = *indexDeck ; i < nbCardsDeck ; i++){
+			if(strcmp(AllCards[j].display, deck[i].display) == 0){
+				cpt++;
+			}
+		}
+		stats[j] = (cpt / (*remainingCards)) * 100.0;
+	}
+	
+	return stats;
+
+}
+
 void PrintDeckTest(Card *deck, int nbDeck){
     
     printf("PRINT OF DECK \n \n");
