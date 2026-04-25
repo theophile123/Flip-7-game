@@ -8,7 +8,7 @@
 #include "display.h"
 #include "data.h"
 
-void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Player* player){
+void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, Player* player, Card* all_card, int nbCardsDeck){
 
     char rep;
 
@@ -17,7 +17,7 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
     for(int j=0; j<nbPlayers; j++){
 
         // if the deck is empty, the set stop
-        if(*indexDeck == nbCardsDeck){
+        if(*remainingCards == 0){
             break;                          
         }
 
@@ -25,6 +25,14 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
         // if the player stopped to draw, he stop to play during the whole set
         if(player[j].isEliminated == 1){
             continue;                      
+        }
+
+        float* stats = probabilities(all_card, deck, indexDeck, nbCardsDeck, remainingCards);
+
+        if(stats != NULL){
+            //displayStats()
+
+            free(stats);
         }
 
         // ask if the player want to draw a card or not
@@ -46,6 +54,7 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
             // add a card to the player's hand
             player[j].nbCards++;                        
             player[j].hand[lastCardsPlayer] = &deck[*indexDeck];
+            (*remainingCards)--;
             (*indexDeck)++;
 
 
@@ -91,14 +100,15 @@ void roundTable(int nbCardsDeck, int* indexDeck, Card* deck, int nbPlayers, Play
 
 
 
-void set(int nbCardsDeck, int nbDecks, int* indexDeck, Card* deck, int nbPlayers, Player* player){
+void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPlayers, Player* player, Card* all_card, int nbCardsDeck){
 
     int not_finish = 1;
+
     
     // Init the first card of players
     for(int j=0; j<nbPlayers; j++){
         
-        if(*indexDeck == nbCardsDeck){
+        if(*remainingCards == 0){
             printf("\nPlus de cartes !\n");
             break;
         }
@@ -114,10 +124,10 @@ void set(int nbCardsDeck, int nbDecks, int* indexDeck, Card* deck, int nbPlayers
     // Start of set
     while(not_finish){
 
-        roundTable(nbCardsDeck, indexDeck, deck, nbPlayers, player);
+        roundTable(remainingCards, indexDeck, deck, nbPlayers, player, all_card, nbCardsDeck);
 
         // Out of cards
-        if(*indexDeck == nbCardsDeck){
+        if(*remainingCards == 0){
             printf("\nPlus de cartes !\n");
             break;
         }
@@ -163,20 +173,21 @@ void set(int nbCardsDeck, int nbDecks, int* indexDeck, Card* deck, int nbPlayers
 
 
 
-void game(int nbDecks, Card* deck, int nbPlayers, Player* player){
+void game(int nbDecks, Card* deck, int nbPlayers, Player* player, Card* all_card){
 
     int nbCardsDeck = nbDecks * SIZE_DECK_BASE;
-    int not_finish = 1;
     int indexDeck = 0;
+    int remainingCards = nbCardsDeck - indexDeck;
+    int not_finish = 1;
     int nbSet = 1;
 
     // Start of the game
     while(not_finish){
         printf("\n=================== Manche %d ===================\n\n",nbSet);
         nbSet++;
-        set(nbCardsDeck, nbDecks, &indexDeck, deck, nbPlayers, player);
+        set(&remainingCards, nbDecks, &indexDeck, deck, nbPlayers, player, all_card, nbCardsDeck);
 
-        if(indexDeck == nbCardsDeck){
+        if(remainingCards == 0){
             not_finish = 0;
             break;
         }

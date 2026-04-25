@@ -19,6 +19,8 @@ int main(){
 		int choice = askMainMenu();
 
 		switch(choice){
+
+			// Play game
 			case 1: {
 				Card* all_card = NULL;                      // array SIZE_UNIQUE_CARDS types cards
 				Card* deck = NULL;                         // array deck
@@ -67,9 +69,8 @@ int main(){
 				}
 			
 				srand(time(NULL));
-				Shuffle(deck, nbDecks);                           //Mix Deck
-				game(nbDecks, deck, nbPlayers, players);
-				//PrintDeckTest(deck, nbDecks);                    // function print test
+				Shuffle(deck, nbDecks);						// Mix Deck
+				game(nbDecks, deck, nbPlayers, players, all_card);	// Run game			
 			
 				// free allocations
 				for(int i = 0; i < nbPlayers ; i++){
@@ -78,18 +79,21 @@ int main(){
 				free(players);
 				free(all_card);
 				free(deck);
+				
 		
-				printf("\nAppuyez sur [Entree] pour retourner au menu principal...");
+				printf("\nAppuyez sur [Entrée] pour retourner au menu principal...");
 				while(getchar() != '\n');
 		
 				break;
 			}
 
+			// display rules
 			case 2: {
 				displayRules();
 				break;
 			}
 
+			// Quit game
 			case 3: {
 				gameIsRunning = 0;
 				break;
