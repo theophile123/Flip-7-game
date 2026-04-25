@@ -27,6 +27,8 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             continue;                      
         }
 
+        displayPlayerHand(&player[j]);
+
         float* stats = probabilities(all_card, deck, indexDeck, nbCardsDeck, remainingCards);
 
         if(stats != NULL){
@@ -117,8 +119,6 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
         player[j].nbCards = 1;                      
         (*indexDeck)++;
         (*remainingCards)--;
-
-        displayPlayerHand(&player[j]);
 
     }
 

@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "player.h"
 
@@ -101,29 +102,46 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
 
     int itemsRead;
     char nextChar;
+    int isDuplicate;
 
     for(int i=0; i<nbPlayers; i++){
 
         itemsRead = 0;
 
         do{
+            isDuplicate = 0;
 
             printf("Saisir le pseudo du joueur %d : ",i+1); // fill the pseudo
+
+            nextChar = '\0';
             
             itemsRead = scanf("%49s%c", tab[i].pseudo, &nextChar); //
 
             if(itemsRead == 2 && nextChar == '\n'){
-                break;
+                for(int j = 0 ; j < i ; j++){
+                    if(strcmp(tab[i].pseudo, tab[j].pseudo) == 0){
+                        isDuplicate = 1;
+                        break;
+                    }
+                }
+
+                if(isDuplicate == 1){
+                    printf("Ce pseudo est déjà pris ! Veuillez en choisir un autre.\n");
+                    continue;
+                }
+                else{
+                    break;
+                }
             }
 
-            if(nextChar != '\n'){
+
+            if(itemsRead != 2 || nextChar != '\n'){
                 while(getchar() != '\n');       // Empty the buffer
             }
 
             printf("Erreur de saisie (entrer un pseudo sans espace).\n");
        
         } while(1);
-    
         
         // init the game score
         tab[i].gameScore = 0;   
