@@ -2,12 +2,28 @@
 
 #include "display.h"
 
-void displayPlayerHand(Player* p){
-    printf("\n%s : ", p->pseudo);
-            for(int card = 0; card < p->nbCards ; card++){
-                printf("%s ", p->hand[card]->display);     
-            }
-            printf("\n");
+void displayPlayerHand(Player *player){
+    printf("\n%s : ", player->pseudo);
+    printf("\n");
+            
+    for(int card = 0; card < player->nbCards; card ++){
+        printf(" ____");
+        printf("   ");
+    }
+    printf("\n");
+    for(int card = 0; card < player->nbCards; card++){
+        printf("|    |  ");
+    }
+    printf("\n");
+    for(int card = 0; card < player->nbCards; card++){
+        printf("|%3s |  ", player->hand[card]->display);
+    }
+    printf("\n");
+    for(int card = 0; card < player->nbCards; card ++){
+        printf("|____|  ");    
+    }
+    printf("\n");
+
 }
 
 void displayScore(Player* p){
