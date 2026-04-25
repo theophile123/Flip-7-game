@@ -20,5 +20,7 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab);
 
 char askCardPlayer(char* pseudo);
 
+int askReplay();
+
 
 #endif

@@ -2,4 +2,4 @@
 src/*.o
 
 Flip7
-/app
+*.txt

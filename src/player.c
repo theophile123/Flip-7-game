@@ -64,6 +64,37 @@ char askCardPlayer(char* pseudo){
         return rep;
 }
 
+int askReplay(){
+
+    char rep;
+    char nextChar;
+    int itemsRead;
+
+    do{                                                                        
+            printf("\nVoulez-vous refaire une partie ? [O/n] : ");
+
+            itemsRead = scanf("%c%c", &rep, &nextChar);
+
+            if(itemsRead == 2 && (rep == 'o' || rep == 'O' || rep == 'n' || rep == 'N') && nextChar == '\n'){
+                break;
+            }
+
+            if(nextChar != '\n'){
+                while(getchar() != '\n');
+            }
+
+            printf("Mauvaise saisie. Réessayez :\n");
+
+        } while(1);
+
+        if(rep == 'o' || rep == 'O'){
+            return 1;
+        }
+
+        return 0;
+
+}
+
 
 // init players. Arguments : int nbPlayers, Player* tab. Return : tab by ptr 
 void initPlayers(int nbPlayers, int nbDecks, Player* tab){
