@@ -15,12 +15,14 @@ void fill_file(Player* players, int nbPlayers){
         printf("\nQuel est le nom de votre fichier ? (sans le .txt) : ");
         itemsRead = scanf("%45s%c", name_file, &nextChar);
 
+        nextChar = '\0';
+
         if(itemsRead == 2 && nextChar == '\n'){
             strcat(name_file, ".txt");
             break;
         }
 
-        if(nextChar != '\n'){
+        if(itemsRead != 2 || nextChar != '\n'){
             while(getchar() != '\n');
         }
 
@@ -40,11 +42,12 @@ void fill_file(Player* players, int nbPlayers){
         
         char choix;
         do {
+            nextChar = '\0';
             itemsRead = scanf("%c%c", &choix, &nextChar);
             if(itemsRead == 2 && nextChar == '\n' && (choix == 'a' || choix == 'e' || choix == 'A' || choix == 'E')){
                 break;
             }
-            if(nextChar != '\n'){
+            if(itemsRead != 2 || nextChar != '\n'){
                 while(getchar() != '\n');
             }
             printf("Saisie invalide. Tapez 'a' pour ajouter ou 'e' pour écraser : ");

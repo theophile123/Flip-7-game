@@ -1,29 +1,34 @@
 #include <stdio.h>
 
 #include "display.h"
+#include "rules.h"
 
-void displayPlayerHand(Player *player){
-    printf("\n%s : ", player->pseudo);
+void displayPlayerHand(Player* player){
+    printf("\n %s, c'est à ton tour ! Voici ta main :\n\n", player->pseudo);
     printf("\n");
             
-    for(int card = 0; card < player->nbCards; card ++){
-        printf(" ____");
-        printf("   ");
-    }
-    printf("\n");
     for(int card = 0; card < player->nbCards; card++){
-        printf("|    |  ");
-    }
-    printf("\n");
-    for(int card = 0; card < player->nbCards; card++){
-        printf("|%3s |  ", player->hand[card]->display);
-    }
-    printf("\n");
-    for(int card = 0; card < player->nbCards; card ++){
-        printf("|____|  ");    
+        printf(" ╭─────╮ ");
     }
     printf("\n");
 
+    for(int card = 0; card < player->nbCards; card++){
+        if(player->hand[card]->type == 0){
+            printf(" | " BLUE "%-3s" RESET  " | ", player->hand[card]->display);
+        }
+        else{
+            printf(" | " YELLOW "%-3s" RESET  " | ", player->hand[card]->display);
+        }
+    }
+    printf("\n");
+    
+    for(int card = 0; card < player->nbCards; card++){
+        printf(" ╰─────╯ ");    
+    }
+    printf("\n");
+
+    int currentScore = scoreCalculation(player);
+    printf(" 📊 Valeur de ta main actuelle : %d pts\n\n", currentScore);
 }
 
 void displayScore(Player* p){
@@ -55,7 +60,7 @@ void displayRules(){
     printf(" 2. Les cartes Chiffres s'additionnent.\n");
     printf(" 3. Les cartes Bonus s'ajoutent à la fin de la manche.\n");
     printf(" 4. La carte x2 double la valeur de tous vos chiffres !\n\n");
-    printf(" ⚠️ ATTENTION : Si vous piochez un chiffre que vous possédez déjà,\n");
+    printf(" ⚠️  ATTENTION : Si vous piochez un chiffre que vous possédez déjà,\n");
     printf(" vous êtes éliminé de la manche et marquez 0 point pour la manche.\n\n");
     printf(" 🎰 FLIP 7 : Si vous accumulez 7 chiffres différents, vous gagnez \n");
     printf(" immédiatement la manche avec un bonus de +15 points !\n\n");

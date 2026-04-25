@@ -116,8 +116,9 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
         player[j].hand[0] = &deck[*indexDeck];        
         player[j].nbCards = 1;                      
         (*indexDeck)++;
+        (*remainingCards)--;
 
-        printf("%s : %s\n", player[j].pseudo, player[j].hand[0]->display);
+        displayPlayerHand(&player[j]);
 
     }
 
@@ -228,13 +229,15 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, Card* all_card
     do{
         printf("\nSouhaitez vous enregistrer les scores de la partie ? [O/n] : ");
 
+        nextChar = '\0';
+
         itemsRead = scanf("%c%c", &save, &nextChar);
 
         if(itemsRead == 2 && (save == 'o' || save == 'O' || save == 'n' || save == 'N') && nextChar == '\n'){
             break;
         }
 
-        if(nextChar != '\n'){
+        if(itemsRead != 2 || nextChar != '\n'){
             while(getchar() != '\n');
         }
 

@@ -19,7 +19,7 @@ Card* initAllCard(){
     // Creation of the 13 basic cards
     for (int i = 0; i < 13; i ++){                      
        all_card[i].value = i;
-       sprintf(all_card[i].display, "%d", i);        // int -> char
+       sprintf(all_card[i].display, "%2d", i);        // int -> char
        all_card[i].type = 0;
     }
 

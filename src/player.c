@@ -17,6 +17,7 @@ int askNumberPlayers(){
                            
         printf("Saisir le nombre de joueur : ");
 
+        nextChar = '\0'; // For avoid infinity loop
     
         itemsRead = scanf("%d%c", &N, &nextChar);
 
@@ -25,7 +26,7 @@ int askNumberPlayers(){
         }
         
 
-        if(nextChar != '\n'){
+        if(itemsRead != 2 || nextChar != '\n'){
             while(getchar() != '\n');       // Empty the buffer
         }
         
@@ -47,13 +48,15 @@ char askCardPlayer(char* pseudo){
     do{                                                                        
             printf("\n%s, voulez-vous retirer une carte ? [O/n] : ", pseudo);
 
+            nextChar = '\0'; // For avoid infinity loop
+
             itemsRead = scanf("%c%c", &rep, &nextChar);
 
             if(itemsRead == 2 && (rep == 'o' || rep == 'O' || rep == 'n' || rep == 'N') && nextChar == '\n'){
                 break;
             }
 
-            if(nextChar != '\n'){
+            if(itemsRead != 2 || nextChar != '\n'){
                 while(getchar() != '\n');
             }
 
@@ -72,6 +75,8 @@ int askMainMenu(){
 
     do {
         printf("\nQue voulez-vous faire ? (1-3) : ");
+
+        nextChar = '\0'; // For avoid infinity loop
         
         itemsRead = scanf("%d%c", &choice, &nextChar);
 
@@ -79,7 +84,7 @@ int askMainMenu(){
             break;
         }
 
-        if (nextChar != '\n') {
+        if (itemsRead != 2 || nextChar != '\n') {
             while(getchar() != '\n');
         }
 
