@@ -8,7 +8,7 @@
 #include "display.h"
 #include "data.h"
 
-void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, Player* player, Card* all_card, int nbCardsDeck){
+void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, Player* player, Card* all_card, int nbCardsDeck, int nbSet){
 
     char rep;
 
@@ -27,15 +27,17 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             continue;                      
         }
 
+        displayHeader(nbSet,*remainingCards);
         displayPlayerHand(&player[j]);
 
         float* stats = probabilities(all_card, deck, indexDeck, nbCardsDeck, remainingCards);
 
         if(stats != NULL){
-            //displayStats()
+            displayStats(stats, all_card);
 
             free(stats);
         }
+
 
         // ask if the player want to draw a card or not
         rep = askCardPlayer(player[j].username);
@@ -52,6 +54,8 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
             int lastCardsPlayer = player[j].nbCards;
 
+            Card* drawnCard = &deck[*indexDeck];
+
 
             // add a card to the player's hand
             player[j].nbCards++;                        
@@ -59,17 +63,17 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             (*remainingCards)--;
             (*indexDeck)++;
 
-
-            // display the hand of the player
+            displayHeader(nbSet, *remainingCards);
             displayPlayerHand(&player[j]);
-            
+
+            printf(" 🃏 %s vient de piocher : [ %3s ]\n", player[j].username, drawnCard->display);
             
             // manage duplicates
             for(int card = 0; card<lastCardsPlayer; card++){
                 if(strcmp(player[j].hand[card]->display, player[j].hand[lastCardsPlayer]->display) == 0){
                     // Make sure is a card number and not a bonus
                     if(player[j].hand[card]->type == 0){
-                        printf("Cartes nombre en double ! %s quitte la manche...\n", player[j].username);                                     
+                        printf(BOLD"\n 💥 Cartes nombre en double ! %s quitte la manche...\n"RESET, player[j].username);                                     
                         player[j].isEliminated = 1;                                     
                         player[j].nbCards = 0;
                         break;
@@ -77,22 +81,29 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
                 }
             }
 
+            
+            
+            if(player[j].isEliminated == 0){
+                // Verification of flip7
+                if(checkFlip7(&player[j]) == 1){
+                    printf(BOLD"\n 🎰 Flip 7 ! %s a 7 cartes nombres différentes et gagne la manche ! +15 points bonus \n"RESET, player[j].username);
+                    
+                    // Force other players to stop the set to finish the set
+                    for(int p=0; p < nbPlayers; p++){
+                        player[p].isEliminated = 1;
+                    }
+                }
+            }
 
+            printf(" \nAppuyez sur [Entrée] pour passer la main...");
+            while(getchar() != '\n');
+            
             // Skip the rest if the player has a duplicate card
             if(player[j].isEliminated == 1){
                 continue;
             }
             
-            
-            // Verification of flip7
             if(checkFlip7(&player[j]) == 1){
-                printf("\n*** Flip 7 ! %s a 7 cartes nombres différentes et gagne la manche ! +15 points bonus***\n", player[j].username);
-    
-                // Force other players to stop the set to finish the set
-                for(int p=0; p < nbPlayers; p++){
-                    player[p].isEliminated = 1;
-                }
-                // Finish the round of table
                 break;
             }
         }
@@ -102,7 +113,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
 
 
-void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPlayers, Player* player, Card* all_card, int nbCardsDeck){
+void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPlayers, Player* player, Card* all_card, int nbCardsDeck, int nbSet){
 
     int not_finish = 1;
 
@@ -111,7 +122,6 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
     for(int j=0; j<nbPlayers; j++){
         
         if(*remainingCards == 0){
-            printf("\nPlus de cartes !\n");
             break;
         }
     
@@ -125,7 +135,7 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
     // Start of set
     while(not_finish){
 
-        roundTable(remainingCards, indexDeck, deck, nbPlayers, player, all_card, nbCardsDeck);
+        roundTable(remainingCards, indexDeck, deck, nbPlayers, player, all_card, nbCardsDeck, nbSet);
 
         // Out of cards
         if(*remainingCards == 0){
@@ -184,9 +194,8 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, Card* all_card
 
     // Start of the game
     while(not_finish){
-        printf("\n=================== Manche %d ===================\n\n",nbSet);
+        set(&remainingCards, nbDecks, &indexDeck, deck, nbPlayers, player, all_card, nbCardsDeck, nbSet);
         nbSet++;
-        set(&remainingCards, nbDecks, &indexDeck, deck, nbPlayers, player, all_card, nbCardsDeck);
 
         if(remainingCards == 0){
             not_finish = 0;

@@ -20,4 +20,13 @@ void Shuffle(Card* deck, int nbDeck);
 
 float* probabilities(Card* AllCards, Card* deck, int* indexDeck, int nbCardsDeck, int* remainingCards);
 
+typedef struct {
+    char display[4];
+    float prob;
+} StatPair;
+
+int partition(StatPair* array, int start, int end);
+
+void quickSort(StatPair* array, int start, int end);
+
 #endif

@@ -45,25 +45,26 @@ char askCardPlayer(char* username){
     char rep;
     char nextChar;
     int itemsRead;
-
-    do{                                                                        
-            printf("\n%s, voulez-vous retirer une carte ? [O/n] : ", username);
-
-            nextChar = '\0'; // For avoid infinity loop
-
-            itemsRead = scanf("%c%c", &rep, &nextChar);
-
-            if(itemsRead == 2 && (rep == 'o' || rep == 'O' || rep == 'n' || rep == 'N') && nextChar == '\n'){
-                break;
-            }
-
-            if(itemsRead != 2 || nextChar != '\n'){
-                while(getchar() != '\n');
-            }
-
-            printf("Mauvaise saisie. Réessayez :\n");
+    
+    printf("\n%s, voulez-vous retirer une carte ? [O/n] : ", username);
+    
+    do{                       
+        nextChar = '\0'; // For avoid infinity loop
+        
+        itemsRead = scanf("%c%c", &rep, &nextChar);
+        
+        if(itemsRead == 2 && (rep == 'o' || rep == 'O' || rep == 'n' || rep == 'N') && nextChar == '\n'){
+            break;
+        }
+        
+        if(itemsRead != 2 || nextChar != '\n'){
+            while(getchar() != '\n');
+        }
+        
+        printf("Mauvaise saisie. Réessayez : "); 
 
         } while(1);
+
 
         return rep;
 }

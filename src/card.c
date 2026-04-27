@@ -98,6 +98,33 @@ void Shuffle(Card *deck, int nbDeck){
 
 }
 
+int partition(StatPair* array, int start, int end){
+    float pivot = array[start].prob;
+    int inf = start + 1;
+    StatPair temp;
+    for(int i = inf ; i <= end ; i++){
+        if(array[i].prob >= pivot){
+            temp = array[i];
+            array[i] = array[inf];
+            array[inf] = temp;
+            inf++;
+        }
+    }
+    temp = array[start];
+    array[start] = array[inf - 1];
+    array[inf - 1] = temp;
+
+    return inf - 1;
+}
+
+void quickSort(StatPair* array, int start, int end){
+    if(start < end){
+        int pivot = partition(array, start, end);
+        quickSort(array, start, pivot-1);
+        quickSort(array, pivot+1, end);
+    }
+}
+
 float* probabilities(Card* AllCards, Card* deck, int* indexDeck, int nbCardsDeck, int* remainingCards){
 
 	float* stats = NULL;
@@ -119,6 +146,7 @@ float* probabilities(Card* AllCards, Card* deck, int* indexDeck, int nbCardsDeck
 		}
 		stats[j] = (cpt / (*remainingCards)) * 100.0;
 	}
+
 	
 	return stats;
 
