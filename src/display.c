@@ -5,18 +5,26 @@
 #include "rules.h"  // scoreCalculation
 #include "card.h"   // StatPair & quickSort
 
+// print score and status for all player
 void displayPlayersStatus(int nbPlayers, Player* player){
-    for (int i = 0; i < 50; i ++){
-        printf("-");
-    }
     printf("\n");
     printf("STATUT DES JOUEURS : \n");
+
     for (int i = 0; i < nbPlayers; i ++){
-        printf("[%s]: %d pts (+%d)   ", player[i].username, scoreCalculation((player + i)), player[i].setScore);
-        i += 1;
-        printf("|");
-        printf("[%s]: %d pts (+%d)   ", player[i].username, scoreCalculation((player + i)), player[i].setScore);
-        printf("\n");
+        int score = scoreCalculation((player + i));
+
+        if (player[i].isEliminated == 0){
+            printf("[%s]: %d pts (+%3d)   <Joue>", player[i].username, player[i].gameScore, score);
+        }
+        else{
+            printf("[%s]: %d pts (0)   <Eliminé>", player[i].username, player[i].gameScore);
+        }
+        
+        if (i % 2 == 0 && (i + 1) < nbPlayers) {
+            printf(" | ");
+        } else {
+            printf("\n");
+        }
     }
 
 }

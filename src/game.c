@@ -69,6 +69,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
 
             displayHeader(nbSet, *remainingCards);
+            displayPlayersStatus(nbPlayers, player);
 
             displayPlayerHand(&player[j]);
 
