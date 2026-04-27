@@ -8,20 +8,20 @@
 // print score and status for all player
 void displayPlayersStatus(int nbPlayers, Player* player){
     printf("\n");
-    printf("STATUT DES JOUEURS : \n");
+    printf(" 👥 STATUT DES JOUEURS : \n");
 
     for (int i = 0; i < nbPlayers; i ++){
         int score = scoreCalculation((player + i));
 
         if (player[i].isEliminated == 0){
-            printf("[%s]: %d pts (+%3d)   <Joue>", player[i].username, player[i].gameScore, score);
+            printf(" [%s]: %d pts (+%3d)   <Joue>", player[i].username, player[i].gameScore, score);
         }
         else{
-            printf("[%s]: %d pts (0)   <Eliminé>", player[i].username, player[i].gameScore);
+            printf(" [%s]: %d pts (0)   <Eliminé>", player[i].username, player[i].gameScore);
         }
         
         if (i % 2 == 0 && (i + 1) < nbPlayers) {
-            printf(" | ");
+            printf("  |  ");
         } else {
             printf("\n");
         }
