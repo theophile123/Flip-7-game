@@ -11,6 +11,8 @@
 #define GREEN        "\x1b[32m"       // For active players
 #define CLEAR_SCREEN "\e[1;1H\e[2J"   // For clear terminal
 
+void displayPlayersStatus(int nbPlayers, Player* player);
+    
 void displayPlayerHand(Player *player);
 
 void displayScore(Player* p);

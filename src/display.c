@@ -3,6 +3,22 @@
 #include "display.h"
 #include "rules.h"
 
+void displayPlayersStatus(int nbPlayers, Player* player){
+    for (int i = 0; i < 50; i ++){
+        printf("-");
+    }
+    printf("\n");
+    printf("STATUT DES JOUEURS : \n");
+    for (int i = 0; i < nbPlayers; i ++){
+        printf("[%s]: %d pts (+%d)   ", player[i].username, scoreCalculation((player + i)), player[i].setScore);
+        i += 1;
+        printf("|");
+        printf("[%s]: %d pts (+%d)   ", player[i].username, scoreCalculation((player + i)), player[i].setScore);
+        printf("\n");
+    }
+
+}
+
 void displayPlayerHand(Player* player){
     printf("\n %s, c'est à ton tour ! Voici ta main :\n\n", player->username);
     printf("\n");

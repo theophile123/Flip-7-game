@@ -58,7 +58,8 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             player[j].hand[lastCardsPlayer] = &deck[*indexDeck];
             (*remainingCards)--;
             (*indexDeck)++;
-
+            
+            displayPlayersStatus(nbPlayers, player);
 
             // display the hand of the player
             displayPlayerHand(&player[j]);
