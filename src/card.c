@@ -16,22 +16,22 @@ Card* initAllCard(){
         return NULL;                                    
     }
 
-    // Creation of the 13 basic cards
-    for (int i = 0; i < 13; i ++){                      
+    // Creation of the SIZE_NUMBER_CARDS basic cards
+    for (int i = 0; i < SIZE_NUMBER_CARDS; i++){                      
        all_card[i].value = i;
        sprintf(all_card[i].display, "%2d", i);        // int -> char
        all_card[i].type = 0;
     }
 
-    // Creation of the "x2" card, define later ; number 13 == "x2"
-    all_card[13].value = 20;                        
-    strcpy(all_card[13].display, "x2");
-    all_card[13].type = 2;
+    // Creation of the "x2" card, define later ; number "SIZE_NUMBER_CARDS" == "x2"
+    all_card[SIZE_NUMBER_CARDS].value = 20;                        
+    strcpy(all_card[SIZE_NUMBER_CARDS].display, "x2");
+    all_card[SIZE_NUMBER_CARDS].type = 2;
 
 
-    // Creation of the special cards (14 to SIZE_UNIQUE_CARDS)
-    for (int i = 14; i < SIZE_UNIQUE_CARDS; i ++){                  
-       all_card[i].value = (i - 13) * 2;          // +2, +4, ... , +10
+    // Creation of the special cards (SIZE_NUMBER_CARDS+1 to SIZE_UNIQUE_CARDS)
+    for (int i = SIZE_NUMBER_CARDS + 1; i < SIZE_UNIQUE_CARDS; i++){                  
+       all_card[i].value = (i - SIZE_NUMBER_CARDS) * 2;          // +2, +4, ... , +10
        all_card[i].display[0] =  '+';
         sprintf(&all_card[i].display[1], "%d", all_card[i].value);     // int -> char
         all_card[i].type = 1;
@@ -63,7 +63,7 @@ Card* createDeck(Card* all_card, int nbDeck){
         index++;
 
         // Cards 1 to 12
-        for(int i = 1; i <= 12; i++){
+        for(int i = 1 ; i < SIZE_NUMBER_CARDS ; i++){
             for(int y = 0; y < i; y++){
                 deck[index] = all_card[i];
                 index++;
@@ -71,7 +71,7 @@ Card* createDeck(Card* all_card, int nbDeck){
         }
 
         // Special cards
-        for (int b = 13; b < SIZE_UNIQUE_CARDS; b++){
+        for (int b = SIZE_NUMBER_CARDS ; b < SIZE_UNIQUE_CARDS; b++){
             deck[index] = all_card[b];
             index++;
         }

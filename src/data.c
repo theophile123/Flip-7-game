@@ -12,10 +12,11 @@ void fill_file(Player* players, int nbPlayers){
 
     
     do{
+        nextChar = '\0';
+        
         printf("\nQuel est le nom de votre fichier ? (sans le .txt) : ");
         itemsRead = scanf("%45s%c", name_file, &nextChar);
 
-        nextChar = '\0';
 
         if(itemsRead == 2 && nextChar == '\n'){
             strcat(name_file, ".txt");
@@ -31,7 +32,7 @@ void fill_file(Player* players, int nbPlayers){
     } while(1);
 
     FILE* checkFile = fopen(name_file, "r");
-    char mode[2] = "a"; // By default, mode "a"
+    char mode[3] = "a+"; // By default, mode "a"
 
     if (checkFile != NULL) {
         // If checkFile != NULL => file already exist
@@ -55,6 +56,7 @@ void fill_file(Player* players, int nbPlayers){
 
         if (choix == 'e') {
             mode[0] = 'w';
+            mode[1] = '+';
         }
     }
         
@@ -74,9 +76,23 @@ void fill_file(Player* players, int nbPlayers){
             printf("Erreur lors de l'écriture dans le fichier\n");
             return;
         }
+        fputc('\n', file);
     }
 
-    fclose(file);
     printf("Sauvegarde de la partie réussie dans %s\n\n", name_file);
+    
+    // Display the file
+
+    rewind(file);
+
+    printf("--- %s ---\n", name_file);
+
+    char row[100];
+    while(fgets(row, 100, file) != NULL){
+        printf("%s", row);
+    }
+    printf("----------");
+
+    fclose(file);
 }
 

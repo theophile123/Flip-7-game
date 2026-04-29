@@ -15,8 +15,6 @@ void displayPlayersStatus(int nbPlayers, Player* player);
     
 void displayPlayerHand(Player *player);
 
-void displayScore(Player* p);
-
 void displayWinner(Player* winner);
 
 void displayRules();

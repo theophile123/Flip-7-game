@@ -57,10 +57,6 @@ void displayPlayerHand(Player* player){
     printf(" 📊 Valeur de ta main actuelle : %d pts\n\n", currentScore);
 }
 
-void displayScore(Player* p){
-    printf("\nScore de %s : %d\n", p->username, p->gameScore);
-}
-
 void displayWinner(Player* winner){
     printf("\n%s gagne la partie avec %d points !\n", winner->username, winner->gameScore);
 }

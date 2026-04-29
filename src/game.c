@@ -164,18 +164,12 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
     // End of set
     
     // Score calculation & adding the set score to the game score
-    printf("\n--- Résultats de la manche ---\n");
-
-    // Browse players
     for(int p=0; p < nbPlayers ; p++){
 
         player[p].setScore = scoreCalculation(&player[p]);
 
         // Adding to the global score
         player[p].gameScore += player[p].setScore;
-        
-        // Display score
-        displayScore(&player[p]);
 
         // Reset for the next set
         player[p]. setScore = 0;                   

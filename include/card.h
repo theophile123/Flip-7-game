@@ -1,8 +1,9 @@
 #ifndef CARD_H
 #define CARD_H
 
-#define SIZE_DECK_BASE 85
-#define SIZE_UNIQUE_CARDS 19
+#define SIZE_DECK_BASE 8
+#define SIZE_UNIQUE_CARDS 8
+#define SIZE_NUMBER_CARDS 2
 
 typedef struct{
     int value; // data use for calculs
