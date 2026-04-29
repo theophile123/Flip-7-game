@@ -9,9 +9,10 @@
 #define YELLOW       "\x1b[33m"       // Bonus/Multiplicater cards
 #define RED          "\x1b[31m"       // For eliminated players
 #define GREEN        "\x1b[32m"       // For active players
+#define GOLD         "\033[38;2;255;223;0m"
 #define CLEAR_SCREEN() printf("\e[1;1H\e[2J");   // For clear terminal
 
-void displayPlayersStatus(int nbPlayers, Player* player);
+void displayPlayersStatus(int nbPlayers, Player* player, Player* currentWinner);
     
 void displayPlayerHand(Player *player);
 

@@ -27,8 +27,10 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             continue;                      
         }
 
+        Player* currentWinner = winner(player, nbPlayers);
+
         displayHeader(nbSet,*remainingCards);
-        displayPlayersStatus(nbPlayers, player);
+        displayPlayersStatus(nbPlayers, player, currentWinner);
         displayPlayerHand(&player[j]);
 
         float* stats = probabilities(all_card, deck, indexDeck, nbCardsDeck, remainingCards);
@@ -64,13 +66,11 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             (*remainingCards)--;
             (*indexDeck)++;
 
-            
-            
 
-
+            currentWinner = winner(player, nbPlayers);
 
             displayHeader(nbSet, *remainingCards);
-            displayPlayersStatus(nbPlayers, player);
+            displayPlayersStatus(nbPlayers, player, currentWinner);
 
             displayPlayerHand(&player[j]);
 

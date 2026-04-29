@@ -6,18 +6,25 @@
 #include "card.h"   // StatPair & quickSort
 
 // print score and status for all player
-void displayPlayersStatus(int nbPlayers, Player* player){
+void displayPlayersStatus(int nbPlayers, Player* player, Player* currentWinner){
     printf("\n");
     printf(" 👥 STATUT DES JOUEURS : \n");
 
     for (int i = 0; i < nbPlayers; i ++){
         int score = scoreCalculation((player + i));
 
-        if (player[i].isEliminated == 0){
-            printf(" [%s]: %d pts (+%3d)   <Joue>", player[i].username, player[i].gameScore, score);
+        if(player[i].gameScore == (*currentWinner).gameScore && (*currentWinner).gameScore != 0){
+            printf(" ["GOLD"%s"RESET"]: %d pts", player[i].username, player[i].gameScore);    
         }
         else{
-            printf(" [%s]: %d pts (0)   <Eliminé>", player[i].username, player[i].gameScore);
+            printf(" [%s]: %d pts", player[i].username, player[i].gameScore);
+        }
+
+        if (player[i].isEliminated == 0){
+            printf(" (+%3d)   <"GREEN"Joue"RESET">", score);
+        }
+        else{
+            printf(" (0)   <"RED"Eliminé"RESET">");
         }
         
         if (i % 2 == 0 && (i + 1) < nbPlayers) {
@@ -97,7 +104,12 @@ void displayHeader(int nbSet, int remainingCards){
     printf("====================================================================\n");
     printf("                          🃏 FLIP TECH 🃏\n");
     printf("====================================================================\n");
-    printf("[ MANCHE %d ]                           Pioche : %d cartes restantes\n", nbSet, remainingCards);
+    if(remainingCards <= 3){
+            printf(" [ MANCHE %d ]                          Pioche : "RED"%d cartes restantes"RESET"\n", nbSet, remainingCards);
+    }
+    else{
+        printf(" [ MANCHE %d ]                          Pioche : %d cartes restantes\n", nbSet, remainingCards);
+    }
     printf("--------------------------------------------------------------------\n");
 }
 
