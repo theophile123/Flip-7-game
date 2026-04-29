@@ -10,6 +10,9 @@
 
 int main(){
 
+	// adjust the size of the terminal
+	printf("\033[8;40;68t");
+
 	int gameIsRunning = 1;
 
 	while(gameIsRunning){
@@ -102,7 +105,7 @@ int main(){
 
 	}
 
-	printf(CLEAR_SCREEN);
+	CLEAR_SCREEN();
 	printf("\nMerci d'avoir joué à FlipTech !\n\n");
     
     return 0;
