@@ -166,8 +166,8 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
         // init the number of cards
         tab[i].nbCards = 0;  
 
-        // init the isEliminated
-        tab[i].isEliminated = 0;                          
+        // init the hasFinishedSet
+        tab[i].hasFinishedSet = 0;                          
         
     }
 }

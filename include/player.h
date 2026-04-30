@@ -11,7 +11,7 @@ typedef struct{
     int setScore;
     Card** hand;
     int nbCards;
-    int isEliminated;    // 0 (False) : player continue the set | 1 (True) : else
+    int hasFinishedSet;    // 0 (False) : player continue the set | 1 (True) : else
 } Player;   
 
 int askNumberPlayers();

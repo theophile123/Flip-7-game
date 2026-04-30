@@ -23,7 +23,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
             
         // if the player stopped to draw, he stop to play during the whole set
-        if(player[j].isEliminated == 1){
+        if(player[j].hasFinishedSet == 1){
             continue;                      
         }
 
@@ -48,7 +48,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
         // Case where the player stops drawing cards 
         if(rep == 'n' || rep == 'N'){       
-            player[j].isEliminated = 1;
+            player[j].hasFinishedSet = 1;
         }
 
 
@@ -82,7 +82,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
                     // Make sure is a card number and not a bonus
                     if(player[j].hand[card]->type == 0){
                         printf(BOLD"\n 💥 Cartes nombre en double ! %s quitte la manche...\n"RESET, player[j].username);                                     
-                        player[j].isEliminated = 1;                                     
+                        player[j].hasFinishedSet = 1;                                     
                         player[j].nbCards = 0;
                         break;
                     }
@@ -91,14 +91,14 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
             
             
-            if(player[j].isEliminated == 0){
+            if(player[j].hasFinishedSet == 0){
                 // Verification of flip7
                 if(checkFlip7(&player[j]) == 1){
                     printf(BOLD"\n 🎰 Flip 7 ! %s a 7 cartes nombres différentes et gagne la manche ! +15 points bonus \n"RESET, player[j].username);
                     
                     // Force other players to stop the set to finish the set
                     for(int p=0; p < nbPlayers; p++){
-                        player[p].isEliminated = 1;
+                        player[p].hasFinishedSet = 1;
                     }
                 }
             }
@@ -107,7 +107,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             while(getchar() != '\n');
             
             // Skip the rest if the player has a duplicate card
-            if(player[j].isEliminated == 1){
+            if(player[j].hasFinishedSet == 1){
                 continue;
             }
             
@@ -154,7 +154,7 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
         // As long as at least one person is already playing, the set continue
         not_finish = 0;
         for(int p = 0 ; p < nbPlayers ; p++){
-            if(player[p].isEliminated == 0){
+            if(player[p].hasFinishedSet == 0){
                 not_finish = 1;                             
                 break;
             }
@@ -174,7 +174,7 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
         // Reset for the next set
         player[p]. setScore = 0;                   
         player[p].nbCards = 0;                            
-        player[p].isEliminated = 0;                            
+        player[p].hasFinishedSet = 0;                            
                                    
         for(int j=0; j < MAX_CARDS(nbDecks); j++){
             player[p].hand[j] = NULL;                       

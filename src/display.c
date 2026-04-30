@@ -14,17 +14,21 @@ void displayPlayersStatus(int nbPlayers, Player* player, Player* currentWinner){
         int score = scoreCalculation((player + i));
 
         if(player[i].gameScore == (*currentWinner).gameScore && (*currentWinner).gameScore != 0){
-            printf(" ["GOLD"%s"RESET"]: %d pts", player[i].username, player[i].gameScore);    
+            printf(" ["GOLD"%s"RESET"] : ", player[i].username);    
         }
         else{
-            printf(" [%s]: %d pts", player[i].username, player[i].gameScore);
+            printf(" [%s] : ", player[i].username);
         }
 
-        if (player[i].isEliminated == 0){
-            printf(" (+%3d)   <"GREEN"Joue"RESET">", score);
+        if (player[i].hasFinishedSet == 0){
+            printf("%d pts (+%3d)   <"GREEN"Joue"RESET">", player[i].gameScore, score);
+        }
+        else if(player[i].nbCards != 0){
+            int temporaryGameScore = player[i].gameScore + score;
+            printf("%d pts ( 0 )   <"GREY"Arrêté"RESET">", temporaryGameScore);
         }
         else{
-            printf(" (0)   <"RED"Eliminé"RESET">");
+            printf("%d pts ( 0 )   <"RED"Eliminé"RESET">", player[i].gameScore);
         }
         
         if (i % 2 == 0 && (i + 1) < nbPlayers) {
