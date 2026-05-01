@@ -6,11 +6,13 @@ Welcome to **FlipTech**! This project is a C-language adaptation of the **Flip7*
 
 ## ✨ Features
 
-* **Unlimited Multiplayer:** Play with 2 to X players! The game intelligently adapts and automatically adds extra decks if there are many players.
-* **Beautiful Visual Interface:** The game features a pleasant visual interface and uses colors to help you spot your bonuses at a glance.
-* **Real-Time Dashboard:** Easily track who is eliminated, who has passed their turn, and watch scores climb live thanks to the round summary.
-* **Automatic Referee:** The game handles everything for you: dealing, calculating combos, and even end-game ties!
-* **Easy Setup:** An automated system (`Makefile`) is included so anyone can compile and launch the game in two commands.
+* **Unlimited Multiplayer 👥:** Play with 2 to X players! The game intelligently adapts and automatically adds extra decks if there are many players.
+* **Beautiful Visual Interface 🖥️:** The game features a pleasant visual interface and uses colors to help you spot your bonuses at a glance.
+* **Real-Time Dashboard 🔍:** Easily track who is eliminated, who has passed their turn, and watch scores climb live thanks to the round summary.
+* **Live Draw Statistics 📊:** An algorithm calculates and displays real-time probabilities for drawing each remaining card in the deck, helping you make the right strategic decision!
+* **Score Saving 💾:** At the end of the game, you can choose to export and save the final leaderboard into a text file of your choice.
+* **Automatic Referee ⚖️:** The game handles everything for you: dealing, calculating combos, and even end-game ties!
+* **Easy Setup ✅:** An automated system (`Makefile`) is included so anyone can compile and launch the game in two commands.
 
 ## 📜 Game Rules
 

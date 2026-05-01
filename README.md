@@ -6,11 +6,13 @@ Bienvenue dans **FlipTech** ! Ce projet est une adaptation en langage C du jeu d
 
 ## ✨ Fonctionnalités
 
-* **Multijoueur sans limite :** Jouez de 2 à X joueurs ! Le jeu s'adapte intelligemment et ajoute automatiquement des paquets de cartes supplémentaires si vous êtes nombreux.
-* **Une belle interface visuelle :** Le jeu dispose d'une interface visuelle agréable et utilise des couleurs pour vous aider à repérer vos bonus au premier coup d'œil.
-* **Tableau de bord en temps réel :** Suivez facilement qui est éliminé, qui a passé son tour, et voyez les scores grimper en direct grâce au résumé de la manche.
-* **Arbitre automatique :** Le jeu gère tout pour vous : la distribution, le calcul des combos, et même les égalités en fin de partie !
-* **Installation facile :** Un système automatisé (`Makefile`) est inclus pour que n'importe qui puisse compiler et lancer le jeu en deux commandes.
+* **Multijoueur sans limite 👥 :** Jouez de 2 à X joueurs ! Le jeu s'adapte intelligemment et ajoute automatiquement des paquets de cartes supplémentaires si vous êtes nombreux.
+* **Une belle interface visuelle 🖥️ :** Le jeu dispose d'une interface visuelle agréable et utilise des couleurs pour vous aider à repérer vos bonus au premier coup d'œil.
+* **Tableau de bord en temps réel 🔍 :** Suivez facilement qui est éliminé, qui a passé son tour, et voyez les scores grimper en direct grâce au résumé de la manche.
+* **Statistiques de pioche en direct 📊 :** Un algorithme calcule et affiche en temps réel les probabilités de piocher chaque carte restante dans le paquet pour vous aider à prendre la bonne décision !
+* **Sauvegarde des scores 💾 :** À la fin de la partie, vous avez la possibilité d'exporter et d'enregistrer le classement final dans un fichier texte de votre choix.
+* **Arbitre automatique ⚖️ :** Le jeu gère tout pour vous : la distribution, le calcul des combos, et même les égalités en fin de partie !
+* **Installation facile ✅ :** Un système automatisé (`Makefile`) est inclus pour que n'importe qui puisse compiler et lancer le jeu en deux commandes.
 
 ## 📜 Règles du Jeu
 
