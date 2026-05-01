@@ -21,14 +21,14 @@ void displayPlayersStatus(int nbPlayers, Player* player, Player* currentWinner){
         }
 
         if (player[i].hasFinishedSet == 0){
-            printf("%d pts (+%3d)   <"GREEN"Joue"RESET">", player[i].gameScore, score);
+            printf("%3d pts (+%3d)   <"GREEN" Joue "RESET">", player[i].gameScore, score);
         }
         else if(player[i].nbCards != 0){
             int temporaryGameScore = player[i].gameScore + score;
-            printf("%d pts ( 0 )   <"GREY"Arrêté"RESET">", temporaryGameScore);
+            printf("%3d pts ( 0 )   <"GREY"Arrêté"RESET">", temporaryGameScore);
         }
         else{
-            printf("%d pts ( 0 )   <"RED"Eliminé"RESET">", player[i].gameScore);
+            printf("%3d pts ( 0 )   <"RED"Eliminé"RESET">", player[i].gameScore);
         }
         
         if (i % 2 == 0 && (i + 1) < nbPlayers) {
@@ -41,8 +41,7 @@ void displayPlayersStatus(int nbPlayers, Player* player, Player* currentWinner){
 }
 
 void displayPlayerHand(Player* player){
-    printf("\n %s, c'est à ton tour ! Voici ta main :\n\n", player->username);
-    printf("\n");
+    printf("\n 🎯 %s, c'est à ton tour ! Voici ta main :\n\n", player->username);
             
     for(int card = 0; card < player->nbCards; card++){
         printf(" ╭─────╮ ");
@@ -60,9 +59,9 @@ void displayPlayerHand(Player* player){
     printf("\n");
     
     for(int card = 0; card < player->nbCards; card++){
-        printf(" ╰─────╯ ");    
+        printf(" ╰─────╯ ");
     }
-    printf("\n");
+    printf("\n\n");
 
     int currentScore = scoreCalculation(player);
     printf(" 📊 Valeur de ta main actuelle : %d pts\n\n", currentScore);
@@ -74,20 +73,20 @@ void displayWinner(Player* winner){
 
 void displayMenu(){
     CLEAR_SCREEN();
-    printf("====================================================================\n");
-    printf("                           🃏 FlipTech 🃏\n");
-    printf("====================================================================\n\n");
+    printf("==============================================================================\n");
+    printf("                                 🃏 FlipTech 🃏\n");
+    printf("==============================================================================\n\n");
     printf("  [ 1 ] Jouer une nouvelle partie\n");
     printf("  [ 2 ] Lire les regles du jeu\n");
     printf("  [ 3 ] Quitter le jeu\n");
-    printf("\n====================================================================\n");
+    printf("\n==============================================================================\n");
 }
 
 void displayRules(){
     CLEAR_SCREEN();
-    printf("====================================================================\n");
-    printf("                           📜 REGLES DU JEU 📜                      \n");
-    printf("====================================================================\n\n");
+    printf("==============================================================================\n");
+    printf("                              📜 REGLES DU JEU 📜                      \n");
+    printf("==============================================================================\n\n");
     printf(" Le but est d'atteindre 200 points le premier.\n\n");
     printf(" 1. A chaque tour, choisissez de piocher (o) ou de vous arrêter (n).\n");
     printf(" 2. Les cartes Chiffres s'additionnent.\n");
@@ -97,7 +96,7 @@ void displayRules(){
     printf(" vous êtes éliminé de la manche et marquez 0 point pour la manche.\n\n");
     printf(" 🎰 FLIP 7 : Si vous accumulez 7 chiffres différents, vous gagnez \n");
     printf(" immédiatement la manche avec un bonus de +15 points !\n\n");
-    printf("====================================================================\n");
+    printf("==============================================================================\n");
     printf(" Appuyez sur [Entrée] pour retourner au menu principal...");
     
     while(getchar() != '\n');
@@ -105,16 +104,16 @@ void displayRules(){
 
 void displayHeader(int nbSet, int remainingCards){
     CLEAR_SCREEN();
-    printf("====================================================================\n");
-    printf("                          🃏 FLIP TECH 🃏\n");
-    printf("====================================================================\n");
+    printf("==============================================================================\n");
+    printf("                               🃏 FLIP TECH 🃏\n");
+    printf("==============================================================================\n");
     if(remainingCards <= 3){
-            printf(" [ MANCHE %d ]                          Pioche : "RED"%d cartes restantes"RESET"\n", nbSet, remainingCards);
+            printf(" [ MANCHE %d ]                                    Pioche : "RED"%d cartes restantes"RESET"\n", nbSet, remainingCards);
     }
     else{
-        printf(" [ MANCHE %d ]                          Pioche : %d cartes restantes\n", nbSet, remainingCards);
+        printf(" [ MANCHE %d ]                                    Pioche : %d cartes restantes\n", nbSet, remainingCards);
     }
-    printf("--------------------------------------------------------------------\n");
+    printf("------------------------------------------------------------------------------\n");
 }
 
 void displayStats(float* stats, Card* all_card){
@@ -147,11 +146,11 @@ void displayStats(float* stats, Card* all_card){
                 printf(" %2d. [%3s] : %6.2f %%", index + 1, pairs[index].display, pairs[index].prob);
                 
                 if(col < 2){
-                    printf(" ║");
+                    printf("   ║  ");
                 }
             }
         }
         printf("\n");
     }
-    printf("--------------------------------------------------------------------\n");
+    printf("------------------------------------------------------------------------------\n");
 }
