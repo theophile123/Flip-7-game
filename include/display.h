@@ -13,11 +13,11 @@
 #define GREY         "\033[90m"
 #define CLEAR_SCREEN() printf("\e[1;1H\e[2J");   // For clear terminal
 
-void displayPlayersStatus(int nbPlayers, Player* player, Player* currentWinner);
+void displayPlayersStatus(int nbPlayers, Player* player, const Player* currentWinner);
     
-void displayPlayerHand(Player *player);
+void displayPlayerHand(const Player *player);
 
-void displayWinner(Player* winner);
+void displayWinner(const Player* winner);
 
 void displayRules();
 
@@ -25,6 +25,6 @@ void displayMenu();
 
 void displayHeader(int nbSet, int remainingCards);
 
-void displayStats(float* stats, Card* all_card);
+void displayStats(const float* stats, const Card* all_card);
 
 #endif

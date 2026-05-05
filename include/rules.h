@@ -6,10 +6,10 @@
 
 int checkFlip7(Player* p);
 
-int scoreCalculation(Player* p);
+int scoreCalculation(const Player* p);
 
 int tie(Player* player, int nbPlayers);
 
-Player* winner(Player* player, int NbPlayers);
+Player* winner(Player* player, int nbPlayers);
 
 #endif

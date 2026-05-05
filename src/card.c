@@ -41,7 +41,7 @@ Card* initAllCard(){
 }
 
 // create a deck of (nbDeck*SIZE_DECK_BASE) cards
-Card* createDeck(Card* all_card, int nbDeck){
+Card* createDeck(const Card* all_card, int nbDeck){
 
     // allocation 
     Card* deck = NULL;
@@ -125,7 +125,7 @@ void quickSort(StatPair* array, int start, int end){
     }
 }
 
-float* probabilities(Card* AllCards, Card* deck, int* indexDeck, int nbCardsDeck, int* remainingCards){
+float* probabilities(const Card* AllCards, const Card* deck, const int* indexDeck, int nbCardsDeck, const int* remainingCards){
 
 	float* stats = NULL;
 	
@@ -152,7 +152,7 @@ float* probabilities(Card* AllCards, Card* deck, int* indexDeck, int nbCardsDeck
 
 }
 
-void PrintDeckTest(Card *deck, int nbDeck){
+void PrintDeckTest(const Card *deck, int nbDeck){
     
     printf("PRINT OF DECK \n \n");
 

@@ -18,7 +18,7 @@ int askNumberPlayers();
 
 void initPlayers(int nbPlayers, int nbDecks, Player* tab);
 
-char askCardPlayer(char* username);
+char askCardPlayer(const char* username);
 
 int askMainMenu();
 

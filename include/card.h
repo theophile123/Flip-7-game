@@ -13,13 +13,13 @@ typedef struct{
 
 Card* initAllCard();
 
-Card* createDeck(Card* all_card, int nbDeck);  // DECKKKK
+Card* createDeck(const Card* all_card, int nbDeck);  // DECKKKK
 
-void PrintDeckTest(Card* deck, int nbDesk); // just for test
+void PrintDeckTest(const Card* deck, int nbDeck); // just for test
 
 void Shuffle(Card* deck, int nbDeck);
 
-float* probabilities(Card* AllCards, Card* deck, int* indexDeck, int nbCardsDeck, int* remainingCards);
+float* probabilities(const Card* AllCards, const Card* deck, const int* indexDeck, int nbCardsDeck, const int* remainingCards);
 
 typedef struct {
     char display[4];

@@ -40,7 +40,7 @@ int askNumberPlayers(){
     return N;
 }
 
-char askCardPlayer(char* username){
+char askCardPlayer(const char* username){
 
     char rep;
     char nextChar;

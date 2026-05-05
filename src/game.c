@@ -8,7 +8,7 @@
 #include "display.h"
 #include "data.h"
 
-void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, Player* player, Card* all_card, int nbCardsDeck, int nbSet){
+void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, Player* player, const Card* all_card, int nbCardsDeck, int nbSet){
 
     char rep;
 
@@ -27,7 +27,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             continue;                      
         }
 
-        Player* currentWinner = winner(player, nbPlayers);
+        const Player* currentWinner = winner(player, nbPlayers);
 
         displayHeader(nbSet,*remainingCards);
         displayPlayersStatus(nbPlayers, player, currentWinner);
@@ -57,7 +57,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
             int lastCardsPlayer = player[j].nbCards;
 
-            Card* drawnCard = &deck[*indexDeck];
+            const Card* drawnCard = &deck[*indexDeck];
 
 
             // add a card to the player's hand
@@ -121,7 +121,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
 
 
-void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPlayers, Player* player, Card* all_card, int nbCardsDeck, int nbSet){
+void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPlayers, Player* player, const Card* all_card, int nbCardsDeck, int nbSet){
 
     int not_finish = 1;
 
@@ -186,7 +186,7 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
 
 
 
-void game(int nbDecks, Card* deck, int nbPlayers, Player* player, Card* all_card){
+void game(int nbDecks, Card* deck, int nbPlayers, Player* player, const Card* all_card){
 
     int nbCardsDeck = nbDecks * SIZE_DECK_BASE;
     int indexDeck = 0;
@@ -229,7 +229,7 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, Card* all_card
     } 
     else {
 
-        Player* winnerGame = winner(player, nbPlayers);
+        const Player* winnerGame = winner(player, nbPlayers);
         displayWinner(winnerGame);
     }
 

@@ -4,7 +4,7 @@
 #include "data.h"
 
 // save the score in file .txt 
-void fill_file(Player* players, int nbPlayers){
+void fill_file(const Player* players, int nbPlayers){
 
     char name_file[50];
     int itemsRead;

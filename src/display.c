@@ -6,7 +6,7 @@
 #include "card.h"   // StatPair & quickSort
 
 // print score and status for all player
-void displayPlayersStatus(int nbPlayers, Player* player, Player* currentWinner){
+void displayPlayersStatus(int nbPlayers, Player* player, const Player* currentWinner){
     printf("\n");
     printf(" 👥 STATUT DES JOUEURS : \n");
 
@@ -40,7 +40,7 @@ void displayPlayersStatus(int nbPlayers, Player* player, Player* currentWinner){
 
 }
 
-void displayPlayerHand(Player* player){
+void displayPlayerHand(const Player* player){
     printf("\n 🎯 %s, c'est à ton tour ! Voici ta main :\n\n", player->username);
             
     for(int card = 0; card < player->nbCards; card++){
@@ -67,7 +67,7 @@ void displayPlayerHand(Player* player){
     printf(" 📊 Valeur de ta main actuelle : %d pts\n\n", currentScore);
 }
 
-void displayWinner(Player* winner){
+void displayWinner(const Player* winner){
     printf("\n%s gagne la partie avec %d points !\n", winner->username, winner->gameScore);
 }
 
@@ -116,7 +116,7 @@ void displayHeader(int nbSet, int remainingCards){
     printf("------------------------------------------------------------------------------\n");
 }
 
-void displayStats(float* stats, Card* all_card){
+void displayStats(const float* stats, const Card* all_card){
     printf("\n ╭──────────────────────────────────────────────────────────╮\n");
     printf(" │ 🎲 PROBABILITES DE PIOCHE                                │\n");
     printf(" ╰──────────────────────────────────────────────────────────╯\n\n");
