@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "player.h"
+#include "display.h" // displayHeader()
 
 
 // Ask the number of players for the game and return it
@@ -12,13 +13,19 @@ int askNumberPlayers(){
     int N = -1;
     int itemsRead = 0;
     char nextChar;
+    int error = 0;
     
     // loop
     do{
-                           
+        
+        displayHeader();
+        if(error == 1){
+            printf("Erreur de saisie (entrez uniquement un nombre entier >= 2).\n");   
+        }
         printf("Saisir le nombre de joueur : ");
+        error = 0;
 
-        nextChar = '\0'; // For avoid infinity loop
+        nextChar = '\0'; // To avoid infinity loop
     
         itemsRead = scanf("%d%c", &N, &nextChar);
 
@@ -31,7 +38,7 @@ int askNumberPlayers(){
             while(getchar() != '\n');       // Empty the buffer
         }
         
-        printf("Erreur de saisie (entrez uniquement un nombre entier >= 2).\n");   
+        error = 1;
 
     } while(1);
 
@@ -108,11 +115,11 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
     for(int i=0; i<nbPlayers; i++){
 
         itemsRead = 0;
-
+        
         do{
             isDuplicate = 0;
 
-            printf("Saisir le pseudo du joueur %d : ",i+1); // fill the username
+            printf("Saisir le pseudo du joueur %d : ",i+1);
 
             nextChar = '\0';
             

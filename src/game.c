@@ -29,7 +29,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
         const Player* currentWinner = winner(player, nbPlayers);
 
-        displayHeader(nbSet,*remainingCards);
+        displayHeaderInGame(nbSet,*remainingCards);
         displayPlayersStatus(nbPlayers, player, currentWinner);
         displayPlayerHand(&player[j]);
 
@@ -69,7 +69,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
             currentWinner = winner(player, nbPlayers);
 
-            displayHeader(nbSet, *remainingCards);
+            displayHeaderInGame(nbSet, *remainingCards);
             displayPlayersStatus(nbPlayers, player, currentWinner);
 
             displayPlayerHand(&player[j]);

@@ -102,7 +102,7 @@ void displayRules(){
     while(getchar() != '\n');
 }
 
-void displayHeader(int nbSet, int remainingCards){
+void displayHeaderInGame(int nbSet, int remainingCards){
     CLEAR_SCREEN();
     printf("==============================================================================\n");
     printf("                               🃏 FLIP TECH 🃏\n");
@@ -153,4 +153,11 @@ void displayStats(const float* stats, const Card* all_card){
         printf("\n");
     }
     printf("------------------------------------------------------------------------------\n");
+}
+
+void displayHeader(){
+    CLEAR_SCREEN();
+    printf("==============================================================================\n");
+    printf("                               🃏 FLIP TECH 🃏\n");
+    printf("==============================================================================\n\n");
 }
