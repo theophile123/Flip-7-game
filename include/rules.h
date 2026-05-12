@@ -12,4 +12,6 @@ int tie(Player* player, int nbPlayers);
 
 Player* winner(Player* player, int nbPlayers);
 
+int askOorN();
+
 #endif

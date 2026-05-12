@@ -23,8 +23,10 @@ void displayRules();
 
 void displayMenu();
 
-void displayHeader(int nbSet, int remainingCards);
+void displayHeaderInGame(int nbSet, int remainingCards);
 
 void displayStats(const float* stats, const Card* all_card);
+
+void displayHeader();
 
 #endif

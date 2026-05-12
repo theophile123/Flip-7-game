@@ -3,6 +3,8 @@
 #include <string.h>
 
 #include "player.h"
+#include "display.h" // displayHeader()
+#include "rules.h"   // askOorN()
 
 
 // Ask the number of players for the game and return it
@@ -12,13 +14,19 @@ int askNumberPlayers(){
     int N = -1;
     int itemsRead = 0;
     char nextChar;
+    int error = 0;
     
     // loop
     do{
-                           
+        
+        displayHeader();
+        if(error == 1){
+            printf("Erreur de saisie (entrez uniquement un nombre entier >= 2).\n");   
+        }
         printf("Saisir le nombre de joueur : ");
+        error = 0;
 
-        nextChar = '\0'; // For avoid infinity loop
+        nextChar = '\0'; // To avoid infinity loop
     
         itemsRead = scanf("%d%c", &N, &nextChar);
 
@@ -31,7 +39,7 @@ int askNumberPlayers(){
             while(getchar() != '\n');       // Empty the buffer
         }
         
-        printf("Erreur de saisie (entrez uniquement un nombre entier >= 2).\n");   
+        error = 1;
 
     } while(1);
 
@@ -104,21 +112,30 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
     int itemsRead;
     char nextChar;
     int isDuplicate;
+    int tooLong;
 
     for(int i=0; i<nbPlayers; i++){
 
         itemsRead = 0;
-
+        
         do{
             isDuplicate = 0;
-
-            printf("Saisir le pseudo du joueur %d : ",i+1); // fill the username
+            tooLong = 0;
+            
+            printf("Saisir le pseudo du joueur %d : ",i+1);
 
             nextChar = '\0';
             
-            itemsRead = scanf("%49s%c", tab[i].username, &nextChar); //
+            itemsRead = scanf("%49s%c", tab[i].username, &nextChar);
 
             if(itemsRead == 2 && nextChar == '\n'){
+
+                if(strlen(tab[i].username) > 10){
+                    tab[i].username[10] = '.';
+                    tab[i].username[11] = '\0';
+                    tooLong = 1;
+                }
+
                 for(int j = 0 ; j < i ; j++){
                     if(strcmp(tab[i].username, tab[j].username) == 0){
                         isDuplicate = 1;
@@ -131,6 +148,13 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
                     continue;
                 }
                 else{
+                    if(tooLong == 1){
+                        printf("Votre pseudo est long, il sera afficher comme cela : %s\n\nVoulez-vous changer ? [O/n] : ", tab[i].username);
+                        int rep = askOorN();
+                        if(rep == 1){
+                            continue;
+                        }
+                    }
                     break;
                 }
             }
