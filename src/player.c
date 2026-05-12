@@ -4,6 +4,7 @@
 
 #include "player.h"
 #include "display.h" // displayHeader()
+#include "rules.h"   // askOorN()
 
 
 // Ask the number of players for the game and return it
@@ -111,6 +112,7 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
     int itemsRead;
     char nextChar;
     int isDuplicate;
+    int tooLong;
 
     for(int i=0; i<nbPlayers; i++){
 
@@ -118,14 +120,22 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
         
         do{
             isDuplicate = 0;
-
+            tooLong = 0;
+            
             printf("Saisir le pseudo du joueur %d : ",i+1);
 
             nextChar = '\0';
             
-            itemsRead = scanf("%49s%c", tab[i].username, &nextChar); //
+            itemsRead = scanf("%49s%c", tab[i].username, &nextChar);
 
             if(itemsRead == 2 && nextChar == '\n'){
+
+                if(strlen(tab[i].username) > 10){
+                    tab[i].username[10] = '.';
+                    tab[i].username[11] = '\0';
+                    tooLong = 1;
+                }
+
                 for(int j = 0 ; j < i ; j++){
                     if(strcmp(tab[i].username, tab[j].username) == 0){
                         isDuplicate = 1;
@@ -138,6 +148,13 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
                     continue;
                 }
                 else{
+                    if(tooLong == 1){
+                        printf("Votre pseudo est long, il sera afficher comme cela : %s\n\nVoulez-vous changer ? [O/n] : ", tab[i].username);
+                        int rep = askOorN();
+                        if(rep == 1){
+                            continue;
+                        }
+                    }
                     break;
                 }
             }
