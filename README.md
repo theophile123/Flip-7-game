@@ -39,6 +39,17 @@ Le but est d'être le premier joueur à atteindre **200 points**.
 * Le jeu s'arrête dès qu'un joueur atteint 200 points ou si la pioche est vide. En cas d'égalité pour la première place, une manche supplémentaire est lancée.
 * Le joueur avec le plus de points gagne la parie.
 
+## 📸 Captures d'écran
+
+**En pleine partie (Calcul des probabilités et affichage de la main) :**
+<p align="center">
+  <img src="assets/InGame.png" alt="Aperçu d'une partie en cours de FlipTech" width="800"/>
+</p>
+
+**Écran de fin de partie et menu de sauvegarde des scores :**
+<p align="center">
+  <img src="assets/EndGame.png" alt="Écran de fin de partie de FlipTech avec le podium" width="800"/>
+</p>
 
 ## 🛠️ Prérequis
 

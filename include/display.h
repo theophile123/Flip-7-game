@@ -11,7 +11,7 @@
 #define GREEN        "\x1b[32m"       // For active players
 #define GOLD         "\033[93m"
 #define GREY         "\033[90m"
-#define CLEAR_SCREEN() printf("\e[1;1H\e[2J");   // For clear terminal
+#define CLEAR_SCREEN() printf("\e[1;1H\e[2J");   // To clear terminal
 
 void displayPlayersStatus(int nbPlayers, Player* player, const Player* currentWinner);
     

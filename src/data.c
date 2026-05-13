@@ -14,7 +14,7 @@ void fill_file(const Player* players, int nbPlayers){
     do{
         nextChar = '\0';
         
-        printf("\nQuel est le nom de votre fichier ? (sans le .txt) : ");
+        printf("\n Quel est le nom de votre fichier ? (sans le .txt) : ");
         itemsRead = scanf("%45s%c", name_file, &nextChar);
 
 
@@ -27,7 +27,7 @@ void fill_file(const Player* players, int nbPlayers){
             while(getchar() != '\n');
         }
 
-        printf("Mauvaise saisie. Réessayez :\n");
+        printf(" Mauvaise saisie. Réessayez :\n");
 
     } while(1);
 
@@ -38,8 +38,7 @@ void fill_file(const Player* players, int nbPlayers){
         // If checkFile != NULL => file already exist
         fclose(checkFile);
         
-        printf("\nLe fichier '%s' existe déjà.\n", name_file);
-        printf("Voulez-vous (a)jouter a la suite ou (e)craser le fichier ? [a/e] : ");
+        printf("\n Le fichier '%s' existe déjà.\n Voulez-vous (a)jouter a la suite ou (e)craser le fichier ? [a/e] : ", name_file);
         
         char choix;
         do {
@@ -51,7 +50,7 @@ void fill_file(const Player* players, int nbPlayers){
             if(itemsRead != 2 || nextChar != '\n'){
                 while(getchar() != '\n');
             }
-            printf("Saisie invalide. Tapez 'a' pour ajouter ou 'e' pour écraser : ");
+            printf(" Saisie invalide. Tapez 'a' pour ajouter ou 'e' pour écraser : ");
         } while(1);
 
         if (choix == 'e') {
@@ -65,33 +64,33 @@ void fill_file(const Player* players, int nbPlayers){
     file = fopen(name_file, mode);
     
     if (file == NULL){
-        printf("Ouverture du fichier impossible\n");
+        printf(" Ouverture du fichier impossible\n");
         return;
     }
 
-    fputs("||||||||   SCORE DE LA PARTIE   ||||||||\n\n",file);
+    fputs("==========   SCORE DE LA PARTIE   ==========\n\n",file);
 
     for (int i = 0 ; i < nbPlayers ; i++){
         if (fprintf(file,"%s : %d points\n", players[i].username, players[i].gameScore) == EOF){
-            printf("Erreur lors de l'écriture dans le fichier\n");
+            printf(" Erreur lors de l'écriture dans le fichier\n");
             return;
         }
         fputc('\n', file);
     }
 
-    printf("Sauvegarde de la partie réussie dans %s\n\n", name_file);
+    printf(" Sauvegarde de la partie réussie dans %s\n\n", name_file);
     
     // Display the file
 
     rewind(file);
 
-    printf("--- %s ---\n", name_file);
+    printf("--- %s ---\n\n", name_file);
 
     char row[100];
     while(fgets(row, 100, file) != NULL){
         printf("%s", row);
     }
-    printf("----------");
+    printf("----------\n");
 
     fclose(file);
 }

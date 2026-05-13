@@ -13,9 +13,7 @@ typedef struct{
 
 Card* initAllCard();
 
-Card* createDeck(const Card* all_card, int nbDeck);  // DECKKKK
-
-void PrintDeckTest(const Card* deck, int nbDeck); // just for test
+Card* createDeck(const Card* all_card, int nbDeck);
 
 void Shuffle(Card* deck, int nbDeck);
 

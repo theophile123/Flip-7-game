@@ -103,7 +103,7 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
                 }
             }
 
-            printf(" \nAppuyez sur [Entrée] pour passer la main...");
+            printf("\n Appuyez sur [Entrée] pour passer la main...");
             while(getchar() != '\n');
             
             // Skip the rest if the player has a duplicate card
@@ -147,7 +147,7 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
 
         // Out of cards
         if(*remainingCards == 0){
-            printf("\nPlus de cartes !\n");
+            printf("\n Plus de cartes !\n");
             break;
         }
 
@@ -209,7 +209,9 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, const Card* al
             if(player[p].gameScore >= 200){
 
                 if(tie(player, nbPlayers) == 1){
-                    printf("Egalité parfaite pour la première place ! Nouvelle manche pour départager !\n");
+                    printf(BOLD RED "\n ⚔️  ÉGALITÉ ! Une manche supplémentaire est lancée pour vous départager ! ⚔️\n" RESET);
+                    printf(" Appuyez sur [Entrée] pour commencer une manche supplémentaire...");
+                    while(getchar() != '\n');                    
                     break;
                 }
 
@@ -221,10 +223,6 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, const Card* al
         }
     }
     // End of the game
-
-    if(tie(player, nbPlayers) == 1) {
-        printf("\nMATCH NUL ! Le paquet est vide et les meilleurs joueurs sont a égalité !\n");
-    }
     
 
     // affiche score fin de partie
@@ -238,7 +236,7 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, const Card* al
     char nextChar;
 
     do{
-        printf("\nSouhaitez vous enregistrer les scores de la partie ? [O/n] : ");
+        printf("\n Souhaitez vous enregistrer les scores de la partie ? [O/n] : ");
 
         nextChar = '\0';
 
@@ -252,7 +250,7 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, const Card* al
             while(getchar() != '\n');
         }
 
-        printf("Mauvaise saisie. Réesayez : \n");
+        printf(" Mauvaise saisie. Réesayez : \n");
 
     } while(1);
 

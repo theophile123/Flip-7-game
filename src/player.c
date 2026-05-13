@@ -21,9 +21,9 @@ int askNumberPlayers(){
         
         displayHeader();
         if(error == 1){
-            printf("Erreur de saisie (entrez uniquement un nombre entier >= 2).\n");   
+            printf(" Erreur de saisie (entrez uniquement un nombre entier >= 2).\n");   
         }
-        printf("Saisir le nombre de joueur : ");
+        printf(" Saisir le nombre de joueur : ");
         error = 0;
 
         nextChar = '\0'; // To avoid infinity loop
@@ -54,7 +54,7 @@ char askCardPlayer(const char* username){
     char nextChar;
     int itemsRead;
     
-    printf("\n%s, voulez-vous retirer une carte ? [O/n] : ", username);
+    printf("\n %s, voulez-vous retirer une carte ? [O/n] : ", username);
     
     do{                       
         nextChar = '\0'; // For avoid infinity loop
@@ -69,7 +69,7 @@ char askCardPlayer(const char* username){
             while(getchar() != '\n');
         }
         
-        printf("Mauvaise saisie. Réessayez : "); 
+        printf(" Mauvaise saisie. Réessayez : "); 
 
         } while(1);
 
@@ -84,7 +84,7 @@ int askMainMenu(){
     char nextChar;
 
     do {
-        printf("\nQue voulez-vous faire ? (1-3) : ");
+        printf("\n Que voulez-vous faire ? (1-3) : ");
 
         nextChar = '\0'; // For avoid infinity loop
         
@@ -98,7 +98,7 @@ int askMainMenu(){
             while(getchar() != '\n');
         }
 
-        printf("Saisie invalide. Veuillez entrer 1, 2 ou 3.\n");
+        printf(" Saisie invalide. Veuillez entrer 1, 2 ou 3.\n");
 
     } while(1);
 
@@ -122,7 +122,7 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
             isDuplicate = 0;
             tooLong = 0;
             
-            printf("Saisir le pseudo du joueur %d : ",i+1);
+            printf(" Saisir le pseudo du joueur %d : ",i+1);
 
             nextChar = '\0';
             
@@ -144,12 +144,12 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
                 }
 
                 if(isDuplicate == 1){
-                    printf("Ce pseudo est déjà pris ! Veuillez en choisir un autre.\n");
+                    printf(" Ce pseudo est déjà pris ! Veuillez en choisir un autre.\n");
                     continue;
                 }
                 else{
                     if(tooLong == 1){
-                        printf("Votre pseudo est long, il sera afficher comme cela : %s\n\nVoulez-vous changer ? [O/n] : ", tab[i].username);
+                        printf(" Votre pseudo est long, il sera afficher comme cela : %s\n\n Voulez-vous changer ? [O/n] : ", tab[i].username);
                         int rep = askOorN();
                         if(rep == 1){
                             continue;
@@ -164,7 +164,7 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
                 while(getchar() != '\n');       // Empty the buffer
             }
 
-            printf("Erreur de saisie (entrer un pseudo sans espace).\n");
+            printf(" Erreur de saisie (entrer un pseudo sans espace).\n");
        
         } while(1);
         
@@ -179,7 +179,7 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
 
         tab[i].hand = malloc(maxCards * sizeof(Card*));
         if (tab[i].hand == NULL) {
-            printf("Erreur critique : Plus de RAM disponible pour le joueur %d.\n", i);
+            printf(" Erreur critique : Plus de RAM disponible pour le joueur %d.\n\n", i);
             exit(1);
         }
 

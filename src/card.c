@@ -152,16 +152,4 @@ float* probabilities(const Card* AllCards, const Card* deck, const int* indexDec
 
 }
 
-void PrintDeckTest(const Card *deck, int nbDeck){
-    
-    printf("PRINT OF DECK \n \n");
-
-    int maxCard = nbDeck * SIZE_DECK_BASE;
-	
-    for (int i = 0; i < maxCard; i++){
-		printf("(Card [%s]) : ", deck[i].display);
-		printf("value %d ; type %d\n", deck[i].value, deck[i].type);
-	}
-}
-
 

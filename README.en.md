@@ -39,6 +39,18 @@ The goal is to be the first player to reach **200 points**.
 * The game ends as soon as a player reaches 200 points or if the deck is empty. In case of a tie for first place, an additional round is launched.
 * The player with the most points wins the game.
 
+## 📸 Screenshots
+
+**In-Game (Probability calculations and hand display):**
+<p align="center">
+  <img src="assets/InGame.png" alt="In-game preview of FlipTech" width="800"/>
+</p>
+
+**End of Game screen and score saving menu:**
+<p align="center">
+  <img src="assets/EndGame.png" alt="End of game screen with podium in FlipTech" width="800"/>
+</p>
+
 ## 🛠️ Prerequisites
 
 To compile and run this game, you will need:

@@ -161,11 +161,24 @@ void displayHeader(){
 void displayEndGame(Player* player, int nbPlayers){
      CLEAR_SCREEN();
      displayHeader();
-     printf("\n                               SCORE PLAYER \n");
      
      quickSortScore(player, 0, nbPlayers-1);
+     
+    if (player[0].gameScore == player[1].gameScore) {
+        printf("\n                      🤝 MATCH NUL - ÉGALITÉ PARFAITE 🤝\n\n");
+    } 
+    else{
+        printf("\n                                👑 VAINQUEUR : %s 👑\n\n\n", player[0].username);
+    }
 
-     for(int i = 0; i < nbPlayers; i++){
-        printf(" %d.                        [%11s] :   %3d pts\n", i+1, player[i].username, player[i].gameScore);
+    printf("                         ========== SCORE DES JOUEURS ==========\n\n");
+
+    for(int i = 0; i < nbPlayers; i++){
+        if(player[i].gameScore == player[0].gameScore) {
+            printf("                     %d.    ["GOLD"%11s"RESET"] :   %3d pts\n", i+1, player[i].username, player[i].gameScore);
+        } 
+        else{
+            printf("                     %d.    [%11s] :   %3d pts\n", i+1, player[i].username, player[i].gameScore);
+        }
     }
 }

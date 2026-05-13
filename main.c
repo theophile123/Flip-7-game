@@ -35,7 +35,7 @@ int main(){
 			
 				// How to manage that?
 				if(players == NULL){
-					printf("Erreur critique : allocation des joueurs impossible.\n");			
+					printf(" Erreur critique : allocation des joueurs impossible.\n");			
 					return 1;
 				}
 			
@@ -47,7 +47,7 @@ int main(){
 				// Creates the SIZE_UNIQUE_CARDS cards
 				all_card = initAllCard();
 				if(all_card == NULL){
-					printf("Erreur critique : allocation des cartes uniques impossible.\n");
+					printf(" Erreur critique : allocation des cartes uniques impossible.\n");
 					for(int i = 0; i < nbPlayers ; i++) {
 						if(players[i].hand != NULL){
 							free(players[i].hand);
@@ -60,7 +60,7 @@ int main(){
 				// Creates the deck
 				deck = createDeck(all_card, nbDecks);
 				if(deck == NULL){
-					printf("Erreur critique : allocation du paquet impossible.\n");
+					printf(" Erreur critique : allocation du paquet impossible.\n");
 					for(int i = 0; i < nbPlayers ; i++) {
 						if(players[i].hand != NULL){
 							free(players[i].hand);
@@ -84,7 +84,7 @@ int main(){
 				free(deck);
 				
 		
-				printf("\nAppuyez sur [Entrée] pour retourner au menu principal...");
+				printf("\n Appuyez sur [Entrée] pour retourner au menu principal...");
 				while(getchar() != '\n');
 		
 				break;
@@ -106,7 +106,7 @@ int main(){
 	}
 
 	CLEAR_SCREEN();
-	printf("\nMerci d'avoir joué à FlipTech !\n\n");
+	printf("\n Merci d'avoir joué à FlipTech !\n\n");
     
     return 0;
 }

@@ -116,7 +116,7 @@ int askOorN(){
             while(getchar() != '\n');
         }
             
-        printf("Mauvaise saisie. Réessayez : "); 
+        printf(" Mauvaise saisie. Réessayez : "); 
     
     } while(1);
 
