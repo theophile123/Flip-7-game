@@ -126,3 +126,30 @@ int askOorN(){
 
     return 0;
 }
+
+int partitionScore(Player* array, int start, int end){
+    int pivot = array[start].gameScore;
+    int inf = start + 1;
+    Player temp;
+    for(int i = inf ; i <= end ; i++){
+        if(array[i].gameScore >= pivot){
+            temp = array[i];
+            array[i] = array[inf];
+            array[inf] = temp;
+            inf++;
+        }
+    }
+    temp = array[start];
+    array[start] = array[inf - 1];
+    array[inf - 1] = temp;
+
+    return inf - 1;
+}
+
+void quickSortScore(Player* array, int start, int end){
+    if(start < end){
+        int pivot = partitionScore(array, start, end);
+        quickSortScore(array, start, pivot-1);
+        quickSortScore(array, pivot+1, end);
+    }
+}

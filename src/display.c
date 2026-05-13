@@ -2,7 +2,7 @@
 #include <string.h> // strcpy
 
 #include "display.h" 
-#include "rules.h"  // scoreCalculation
+#include "rules.h"  // scoreCalculation & quickSortScore
 #include "card.h"   // StatPair & quickSort
 
 // print score and status for all player
@@ -162,12 +162,14 @@ void displayHeader(){
     printf("=========================================================================================\n\n");
 }
 
-void displayEndGame(const Player* players, int nbPlayers){
-    CLEAR_SCREEN();
-    displayHeader();
-    printf("\n                               SCORE PLAYER \n");
+void displayEndGame(Player* player, int nbPlayers){
+     CLEAR_SCREEN();
+     displayHeader();
+     printf("\n                               SCORE PLAYER \n");
+     
+     quickSortScore(player, 0, nbPlayers-1);
 
-    for(int i = 0; i < nbPlayers; i++){
-        printf("                          [%11s] :   %3d pts\n", players[i].username, players[i].gameScore);
+     for(int i = 0; i < nbPlayers; i++){
+        printf(" %d.                        [%11s] :   %3d pts\n", i+1, player[i].username, player[i].gameScore);
     }
 }

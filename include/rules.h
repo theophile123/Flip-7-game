@@ -14,4 +14,8 @@ Player* winner(Player* player, int nbPlayers);
 
 int askOorN();
 
+int partitionScore(Player* array, int start, int end);
+
+void quickSortScore(Player* array, int start, int end);
+
 #endif
