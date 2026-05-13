@@ -222,15 +222,8 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, const Card* al
     }
     // End of the game
 
-    printf("\n=============== Fin de la partie ================\n");
-
     if(tie(player, nbPlayers) == 1) {
         printf("\nMATCH NUL ! Le paquet est vide et les meilleurs joueurs sont a égalité !\n");
-    } 
-    else {
-
-        const Player* winnerGame = winner(player, nbPlayers);
-        displayWinner(winnerGame);
     }
     
 

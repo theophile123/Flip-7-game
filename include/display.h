@@ -17,8 +17,6 @@ void displayPlayersStatus(int nbPlayers, Player* player, const Player* currentWi
     
 void displayPlayerHand(const Player *player);
 
-void displayWinner(const Player* winner);
-
 void displayRules();
 
 void displayMenu();

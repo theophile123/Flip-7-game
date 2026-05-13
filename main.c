@@ -11,7 +11,7 @@
 int main(){
 
 	// adjust the size of the terminal
-	printf("\033[8;40;78t");
+	printf("\033[8;40;89t");
 
 	int gameIsRunning = 1;
 

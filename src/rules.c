@@ -104,7 +104,7 @@ int askOorN(){
     int itemsRead;
 
     do{                       
-        nextChar = '\0'; // For avoid infinity loop
+        nextChar = '\0'; // To avoid infinity loop
             
         itemsRead = scanf("%c%c", &rep, &nextChar);
             
