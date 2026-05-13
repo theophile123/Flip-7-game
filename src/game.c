@@ -232,6 +232,8 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, const Card* al
         const Player* winnerGame = winner(player, nbPlayers);
         displayWinner(winnerGame);
     }
+    
+    displayEndGames(player, nbPlayers);
 
     int itemsRead;
     char save;

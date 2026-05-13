@@ -161,3 +161,14 @@ void displayHeader(){
     printf("                                      🃏 FlipTech 🃏\n");
     printf("=========================================================================================\n\n");
 }
+
+
+void displayEndGames(const Player* player, int nbPlayers){
+     CLEAR_SCREEN();
+     displayHeader();
+     printf("\n                               SCORE PLAYER \n");
+
+     for(int i = 0; i < nbPlayers; i++){
+        printf("                          [%11s] :   %3d pts\n", player[i].username, player[i].gameScore);
+    }
+}
