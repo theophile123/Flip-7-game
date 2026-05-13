@@ -171,13 +171,3 @@ void displayEndGame(const Player* players, int nbPlayers){
         printf("                          [%11s] :   %3d pts\n", players[i].username, players[i].gameScore);
     }
 }
-
-void displayEndGame(const Player* players, int nbPlayers){
-    CLEAR_SCREEN();
-    displayHeader();
-    printf("\n                               SCORE PLAYER \n");
-
-    for(int i = 0; i < nbPlayers; i++){
-        printf("                          [%11s] :   %3d pts\n", players[i].username, players[i].gameScore);
-    }
-}
