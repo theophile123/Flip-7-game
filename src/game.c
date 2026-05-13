@@ -233,7 +233,12 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, const Card* al
         displayWinner(winnerGame);
     }
     
-    displayEndGames(player, nbPlayers);
+
+    // affiche score fin de partie
+    displayEndGame(player, nbPlayers);
+
+
+
 
     int itemsRead;
     char save;

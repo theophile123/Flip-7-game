@@ -29,6 +29,6 @@ void displayStats(const float* stats, const Card* all_card);
 
 void displayHeader();
 
-void displayEndGames(const Player* player, int nbPlayers);
+void displayEndGame(const Player* players, int nbPlayers);
 
 #endif
