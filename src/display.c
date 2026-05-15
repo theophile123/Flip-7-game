@@ -6,14 +6,32 @@
 #include "card.h"   // StatPair & quickSort
 
 // print score and status for all player
-void displayPlayersStatus(int nbPlayers, Player* player, const Player* currentWinner){
-    printf("\n");
-    printf(" 👥 STATUT DES JOUEURS : \n");
+void displayPlayersStatus(int nbPlayers, Player* player){
+    
+    printf("\n 👥 STATUT DES JOUEURS : \n");
+
+    // Live score calculation for all players + max score
+    int maxLiveScore = 0;
+    for (int p = 0; p < nbPlayers; p++) {
+        int liveScore = player[p].gameScore;
+        if (player[p].hasFinishedSet == 1 && player[p].nbCards != 0) {
+            liveScore += scoreCalculation(&player[p]);
+        }
+        
+        if (liveScore > maxLiveScore) {
+            maxLiveScore = liveScore;
+        }
+    }
 
     for (int i = 0; i < nbPlayers; i ++){
         int score = scoreCalculation((player + i));
 
-        if(player[i].gameScore == (*currentWinner).gameScore && (*currentWinner).gameScore != 0){
+        int playerLiveScore = player[i].gameScore;
+        if (player[i].hasFinishedSet == 1 && player[i].nbCards != 0) {
+            playerLiveScore += score;
+        }
+
+        if(playerLiveScore == maxLiveScore && maxLiveScore != 0){
             printf(" ["GOLD"%11s"RESET"] : ", player[i].username);    
         }
         else{
@@ -24,8 +42,7 @@ void displayPlayersStatus(int nbPlayers, Player* player, const Player* currentWi
             printf("%3d pts (+%3d)  <"GREEN" Joue "RESET">", player[i].gameScore, score);
         }
         else if(player[i].nbCards != 0){
-            int temporaryGameScore = player[i].gameScore + score;
-            printf("%3d pts ( 0 )  <"GREY"Arrêté"RESET"> ", temporaryGameScore);
+            printf("%3d pts ( 0 )  <"GREY"Arrêté"RESET"> ", playerLiveScore);
         }
         else{
             printf("%3d pts ( 0 )  <"RED"Eliminé"RESET">", player[i].gameScore);

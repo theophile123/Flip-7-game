@@ -27,7 +27,7 @@ void fill_file(const Player* players, int nbPlayers){
             while(getchar() != '\n');
         }
 
-        printf(" Mauvaise saisie. Réessayez :\n");
+        printf("\n Mauvaise saisie. Réessayez :");
 
     } while(1);
 

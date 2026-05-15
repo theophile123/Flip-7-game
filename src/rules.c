@@ -82,21 +82,6 @@ int tie(Player* player, int nbPlayers){
     return 0;
 }
 
-Player* winner(Player* player, int nbPlayers){
-
-    int maxScore = player[0].gameScore;
-    int indexWinner = 0;
-
-    for(int p = 1 ; p < nbPlayers ; p++){
-        if(player[p].gameScore > maxScore){
-            maxScore = player[p].gameScore;
-            indexWinner = p;
-        }
-    }
-
-    return &player[indexWinner];
-}
-
 int askOorN(){
 
     char rep;

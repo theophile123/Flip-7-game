@@ -13,7 +13,7 @@
 #define GREY         "\033[90m"
 #define CLEAR_SCREEN() printf("\e[1;1H\e[2J");   // To clear terminal
 
-void displayPlayersStatus(int nbPlayers, Player* player, const Player* currentWinner);
+void displayPlayersStatus(int nbPlayers, Player* player);
     
 void displayPlayerHand(const Player *player);
 

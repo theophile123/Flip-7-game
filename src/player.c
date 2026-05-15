@@ -48,35 +48,6 @@ int askNumberPlayers(){
     return N;
 }
 
-char askCardPlayer(const char* username){
-
-    char rep;
-    char nextChar;
-    int itemsRead;
-    
-    printf("\n %s, voulez-vous retirer une carte ? [O/n] : ", username);
-    
-    do{                       
-        nextChar = '\0'; // For avoid infinity loop
-        
-        itemsRead = scanf("%c%c", &rep, &nextChar);
-        
-        if(itemsRead == 2 && (rep == 'o' || rep == 'O' || rep == 'n' || rep == 'N') && nextChar == '\n'){
-            break;
-        }
-        
-        if(itemsRead != 2 || nextChar != '\n'){
-            while(getchar() != '\n');
-        }
-        
-        printf(" Mauvaise saisie. Réessayez : "); 
-
-        } while(1);
-
-
-        return rep;
-}
-
 int askMainMenu(){
 
     int choice = 0;
@@ -150,8 +121,7 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
                 else{
                     if(tooLong == 1){
                         printf(" Votre pseudo est long, il sera afficher comme cela : %s\n\n Voulez-vous changer ? [O/n] : ", tab[i].username);
-                        int rep = askOorN();
-                        if(rep == 1){
+                        if(askOorN() == 1){
                             continue;
                         }
                     }
@@ -169,10 +139,7 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
         } while(1);
         
         // init the game score
-        tab[i].gameScore = 0;   
-
-        // init the set score
-        tab[i].setScore = 0;   
+        tab[i].gameScore = 0; 
 
         // init the hand
         int maxCards = MAX_CARDS(nbDecks);

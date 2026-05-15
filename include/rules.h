@@ -10,8 +10,6 @@ int scoreCalculation(const Player* p);
 
 int tie(Player* player, int nbPlayers);
 
-Player* winner(Player* player, int nbPlayers);
-
 int askOorN();
 
 int partitionScore(Player* array, int start, int end);

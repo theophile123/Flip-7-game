@@ -10,9 +10,6 @@
 
 void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, Player* player, const Card* all_card, int nbCardsDeck, int nbSet){
 
-    char rep;
-
-
     // Round of table
     for(int j=0; j<nbPlayers; j++){
 
@@ -27,10 +24,8 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             continue;                      
         }
 
-        const Player* currentWinner = winner(player, nbPlayers);
-
         displayHeaderInGame(nbSet,*remainingCards);
-        displayPlayersStatus(nbPlayers, player, currentWinner);
+        displayPlayersStatus(nbPlayers, player);
         displayPlayerHand(&player[j]);
 
         float* stats = probabilities(all_card, deck, indexDeck, nbCardsDeck, remainingCards);
@@ -43,17 +38,17 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
 
         // ask if the player want to draw a card or not
-        rep = askCardPlayer(player[j].username);
+        printf("\n %s, voulez-vous retirer une carte ? [O/n] : ", player[j].username);
 
 
         // Case where the player stops drawing cards 
-        if(rep == 'n' || rep == 'N'){       
+        if(askOorN() == 0){       
             player[j].hasFinishedSet = 1;
         }
 
 
         // Case where the player draw a card
-        else if (rep == 'o' || rep == 'O'){
+        else{
 
             int lastCardsPlayer = player[j].nbCards;
 
@@ -67,10 +62,8 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             (*indexDeck)++;
 
 
-            currentWinner = winner(player, nbPlayers);
-
             displayHeaderInGame(nbSet, *remainingCards);
-            displayPlayersStatus(nbPlayers, player, currentWinner);
+            displayPlayersStatus(nbPlayers, player);
 
             displayPlayerHand(&player[j]);
 
@@ -140,6 +133,17 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
 
     }
 
+    if(*remainingCards == 0){
+        displayHeaderInGame(nbSet, *remainingCards);
+        displayPlayersStatus(nbPlayers, player);
+        
+        printf(BOLD RED "\n 🛑 La pioche s'est vidée pendant la distribution initiale !\n" RESET);
+        printf("\n Appuyez sur [Entrée] pour afficher le classement final...");
+        while(getchar() != '\n');
+        
+        not_finish = 0;
+    }
+
     // Start of set
     while(not_finish){
 
@@ -147,7 +151,9 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
 
         // Out of cards
         if(*remainingCards == 0){
-            printf("\n Plus de cartes !\n");
+            printf(BOLD RED "\n 🛑 Plus de cartes dans la pioche ! Fin de la partie.\n" RESET);
+            printf("\n Appuyez sur [Entrée] pour afficher le classement final...");
+            while(getchar() != '\n');
             break;
         }
 
@@ -166,13 +172,10 @@ void set(int* remainingCards, int nbDecks, int* indexDeck, Card* deck, int nbPla
     // Score calculation & adding the set score to the game score
     for(int p=0; p < nbPlayers ; p++){
 
-        player[p].setScore = scoreCalculation(&player[p]);
+        // Adding set score to game score
+        player[p].gameScore += scoreCalculation(&player[p]);
 
-        // Adding to the global score
-        player[p].gameScore += player[p].setScore;
-
-        // Reset for the next set
-        player[p]. setScore = 0;                   
+        // Reset for the next set                  
         player[p].nbCards = 0;                            
         player[p].hasFinishedSet = 0;                            
                                    
@@ -228,33 +231,9 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, const Card* al
     // affiche score fin de partie
     displayEndGame(player, nbPlayers);
 
+    printf("\n Souhaitez vous enregistrer les scores de la partie ? [O/n] : ");
 
-
-
-    int itemsRead;
-    char save;
-    char nextChar;
-
-    do{
-        printf("\n Souhaitez vous enregistrer les scores de la partie ? [O/n] : ");
-
-        nextChar = '\0';
-
-        itemsRead = scanf("%c%c", &save, &nextChar);
-
-        if(itemsRead == 2 && (save == 'o' || save == 'O' || save == 'n' || save == 'N') && nextChar == '\n'){
-            break;
-        }
-
-        if(itemsRead != 2 || nextChar != '\n'){
-            while(getchar() != '\n');
-        }
-
-        printf(" Mauvaise saisie. Réesayez : \n");
-
-    } while(1);
-
-    if (save == 'o' || save == 'O'){
+    if (askOorN() == 1){
         fill_file(player, nbPlayers);
     }
     
