@@ -2,7 +2,6 @@
 #define RULES_H
 
 #include "player.h"
-#include "card.h"
 
 int checkFlip7(Player* p);
 

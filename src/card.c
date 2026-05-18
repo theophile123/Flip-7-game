@@ -12,7 +12,6 @@ Card* initAllCard(){
 
     // management error --> DO LATER
     if (all_card == NULL){
-        printf("Error\n");
         return NULL;                                    
     }
 
@@ -49,7 +48,6 @@ Card* createDeck(const Card* all_card, int nbDeck){
     
     // error management --> DO LATER
     if (deck == NULL){
-        printf("Error\n");
         return NULL; 
     }
 

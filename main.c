@@ -3,8 +3,6 @@
 #include <time.h>
 
 #include "game.h"
-#include "player.h"
-#include "card.h"
 #include "data.h"
 #include "display.h"
 

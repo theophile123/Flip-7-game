@@ -3,7 +3,6 @@
 
 #include "display.h" 
 #include "rules.h"  // scoreCalculation & quickSortScore
-#include "card.h"   // StatPair & quickSort
 
 // print score and status for all player
 void displayPlayersStatus(int nbPlayers, Player* player){
