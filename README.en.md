@@ -62,7 +62,7 @@ To compile and run this game, you will need:
 
 1. **Clone the project:**
 ```bash
-git clone https://github.com/theophile123/Projet-MI-A.git
+git clone https://github.com/Project-MI-1-A-Flip7-GAME/Projet-MI-A.git
 cd Projet-MI-A
 ```
 
