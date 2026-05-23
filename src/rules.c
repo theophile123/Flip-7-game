@@ -2,7 +2,7 @@
 
 #include "rules.h"
 
-int checkFlip7(Player* p){
+int checkFlip7(const Player* p){
     int countNumberCards = 0;
             
     for(int card = 0; card < p->nbCards; card++){

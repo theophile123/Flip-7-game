@@ -14,8 +14,6 @@ int main(){
 	int gameIsRunning = 1;
 
 	while(gameIsRunning){
-
-		displayMenu();
 		
 		int choice = askMainMenu();
 

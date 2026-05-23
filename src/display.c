@@ -56,7 +56,7 @@ void displayPlayersStatus(int nbPlayers, Player* player){
 
 }
 
-void displayPlayerHand(const Player* player){
+void displayPlayerHand(const Player* player, int handScore){
     printf("\n 🎯 %s, c'est à ton tour ! Voici ta main :\n\n", player->username);
             
     for(int card = 0; card < player->nbCards; card++){
@@ -79,8 +79,10 @@ void displayPlayerHand(const Player* player){
     }
     printf("\n\n");
 
-    int currentScore = scoreCalculation(player);
-    printf(" 📊 Valeur de ta main actuelle : %d pts\n\n", currentScore);
+    if(checkFlip7(player) == 1){
+        handScore -= 15;
+    }
+    printf(" 📊 Valeur de ta main actuelle : %d pts\n\n", handScore);
 }
 
 void displayMenu(){
@@ -181,10 +183,10 @@ void displayEndGame(Player* player, int nbPlayers){
      quickSortScore(player, 0, nbPlayers-1);
      
     if (player[0].gameScore == player[1].gameScore) {
-        printf("\n                      🤝 MATCH NUL - ÉGALITÉ PARFAITE 🤝\n\n");
+        printf("\n                           🤝 MATCH NUL - ÉGALITÉ PARFAITE 🤝\n\n");
     } 
     else{
-        printf("\n                                👑 VAINQUEUR : %s 👑\n\n\n", player[0].username);
+        printf("\n                                   👑 VAINQUEUR : %s 👑\n\n\n", player[0].username);
     }
 
     printf("                         ========== SCORE DES JOUEURS ==========\n\n");

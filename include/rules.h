@@ -3,7 +3,7 @@
 
 #include "player.h"
 
-int checkFlip7(Player* p);
+int checkFlip7(const Player* p);
 
 int scoreCalculation(const Player* p);
 

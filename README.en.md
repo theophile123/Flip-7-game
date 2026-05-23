@@ -83,6 +83,7 @@ make
 * `include/`: Header files (`.h`) containing structures and prototypes.
 * `main.c`: Principal code.
 * `Makefile`: Automated build script.
+* `rapport.pdf`: Project report detailing organization, task distribution, and technical challenges.
 * `.gitignore`: Configuration to exclude binary files from the repository.
 
 ## 👥 Authors

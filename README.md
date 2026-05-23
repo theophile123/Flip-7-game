@@ -82,6 +82,7 @@ make
 * `include/` : Fichiers d'en-tête (`.h`) contenant les structures et prototypes.
 * `main.c` : Code principal.
 * `Makefile` : Script de compilation automatisé.
+* `rapport.pdf` : Rapport de projet détaillant l'organisation, la répartition du travail et les défis techniques.
 * `.gitignore` : Configuration pour exclure les fichiers binaires du dépôt.
 
 ## 👥 Auteurs

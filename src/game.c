@@ -26,7 +26,8 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
 
         displayHeaderInGame(nbSet,*remainingCards);
         displayPlayersStatus(nbPlayers, player);
-        displayPlayerHand(&player[j]);
+        int score = scoreCalculation(&player[j]);
+        displayPlayerHand(&player[j], score);
 
         float* stats = probabilities(all_card, deck, indexDeck, nbCardsDeck, remainingCards);
 
@@ -60,23 +61,36 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             player[j].hand[lastCardsPlayer] = &deck[*indexDeck];
             (*remainingCards)--;
             (*indexDeck)++;
-
-
-            displayHeaderInGame(nbSet, *remainingCards);
-            displayPlayersStatus(nbPlayers, player);
-
-            displayPlayerHand(&player[j]);
-
-            printf(" 🃏 %s vient de piocher : [ %3s ]\n", player[j].username, drawnCard->display);
             
             // manage duplicates
             for(int card = 0; card<lastCardsPlayer; card++){
                 if(strcmp(player[j].hand[card]->display, player[j].hand[lastCardsPlayer]->display) == 0){
                     // Make sure is a card number and not a bonus
                     if(player[j].hand[card]->type == 0){
-                        printf(BOLD"\n 💥 Cartes nombre en double ! %s quitte la manche...\n"RESET, player[j].username);                                     
+                        
+                        int tempNbCards = player[j].nbCards;
+    
+                        // To display "Elimine"
                         player[j].hasFinishedSet = 1;                                     
                         player[j].nbCards = 0;
+    
+                        displayHeaderInGame(nbSet, *remainingCards);
+                        displayPlayersStatus(nbPlayers, player);
+    
+                        // To display the hand 
+                        player[j].nbCards = tempNbCards;
+                        score = scoreCalculation(&player[j]);
+                        displayPlayerHand(&player[j], score);
+    
+                        // To empty the hand definitively
+                        player[j].nbCards = 0;
+                        
+                        printf(" 🃏 %s vient de piocher : [ %3s ]\n", player[j].username, drawnCard->display);
+                        printf(BOLD"\n 💥 Cartes nombre en double ! %s quitte la manche...\n"RESET, player[j].username);
+                        
+                        printf("\n Appuyez sur [Entrée] pour passer la main...");
+                        while(getchar() != '\n');
+
                         break;
                     }
                 }
@@ -87,25 +101,38 @@ void roundTable(int* remainingCards, int* indexDeck, Card* deck, int nbPlayers, 
             if(player[j].hasFinishedSet == 0){
                 // Verification of flip7
                 if(checkFlip7(&player[j]) == 1){
-                    printf(BOLD"\n 🎰 Flip 7 ! %s a 7 cartes nombres différentes et gagne la manche ! +15 points bonus \n"RESET, player[j].username);
                     
                     // Force other players to stop the set to finish the set
                     for(int p=0; p < nbPlayers; p++){
                         player[p].hasFinishedSet = 1;
                     }
-                }
-            }
+                    
+                    displayHeaderInGame(nbSet, *remainingCards);
+                    displayPlayersStatus(nbPlayers, player);
+                    score = scoreCalculation(&player[j]);
+                    displayPlayerHand(&player[j], score);
+                    
+                    printf(" 🃏 %s vient de piocher : [ %3s ]\n", player[j].username, drawnCard->display);
+                    printf(BOLD"\n 🎰 Flip 7 ! %s a 7 cartes nombres différentes et gagne la manche ! +15 points bonus \n"RESET, player[j].username);
 
-            printf("\n Appuyez sur [Entrée] pour passer la main...");
-            while(getchar() != '\n');
-            
-            // Skip the rest if the player has a duplicate card
-            if(player[j].hasFinishedSet == 1){
-                continue;
-            }
-            
-            if(checkFlip7(&player[j]) == 1){
-                break;
+                    printf("\n Appuyez sur [Entrée] pour passer à la manche suivante...");
+                    while(getchar() != '\n');
+
+                    break;
+                
+                }
+                // if there is no double card or flip7
+                else{
+                    displayHeaderInGame(nbSet, *remainingCards);
+                    displayPlayersStatus(nbPlayers, player);
+                    score = scoreCalculation(&player[j]);
+                    displayPlayerHand(&player[j], score);
+    
+                    printf(" 🃏 %s vient de piocher : [ %3s ]\n", player[j].username, drawnCard->display);
+                    
+                    printf("\n Appuyez sur [Entrée] pour passer la main...");
+                    while(getchar() != '\n');
+                }
             }
         }
     }
@@ -203,7 +230,6 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, const Card* al
         nbSet++;
 
         if(remainingCards == 0){
-            not_finish = 0;
             break;
         }
 
@@ -212,6 +238,8 @@ void game(int nbDecks, Card* deck, int nbPlayers, Player* player, const Card* al
             if(player[p].gameScore >= 200){
 
                 if(tie(player, nbPlayers) == 1){
+                    displayHeaderInGame(nbSet, remainingCards);
+                    displayPlayersStatus(nbPlayers, player);
                     printf(BOLD RED "\n ⚔️  ÉGALITÉ ! Une manche supplémentaire est lancée pour vous départager ! ⚔️\n" RESET);
                     printf(" Appuyez sur [Entrée] pour commencer une manche supplémentaire...");
                     while(getchar() != '\n');                    

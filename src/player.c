@@ -53,23 +53,31 @@ int askMainMenu(){
     int choice = 0;
     int itemsRead;
     char nextChar;
+    int error = 0;
 
     do {
+        displayMenu();
+        if(error == 1){
+            printf(" Saisie invalide. Veuillez entrer 1, 2 ou 3.\n");
+        }
+
+        error = 0;
+
         printf("\n Que voulez-vous faire ? (1-3) : ");
 
-        nextChar = '\0'; // For avoid infinity loop
+        nextChar = '\0'; // To avoid infinity loop
         
         itemsRead = scanf("%d%c", &choice, &nextChar);
 
-        if (itemsRead == 2 && nextChar == '\n' && choice >= 1 && choice <= 3) {
+        if (itemsRead == 2 && nextChar == '\n' && choice >= 1 && choice <= 3){
             break;
         }
 
-        if (itemsRead != 2 || nextChar != '\n') {
+        if (itemsRead != 2 || nextChar != '\n'){
             while(getchar() != '\n');
         }
 
-        printf(" Saisie invalide. Veuillez entrer 1, 2 ou 3.\n");
+        error = 1;
 
     } while(1);
 
@@ -82,16 +90,23 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
 
     int itemsRead;
     char nextChar;
-    int isDuplicate;
-    int tooLong;
 
     for(int i=0; i<nbPlayers; i++){
-
-        itemsRead = 0;
+        int error = 0; // 0 : no error ; 1 : username already use ; 2 : invalid format
         
         do{
-            isDuplicate = 0;
-            tooLong = 0;
+            itemsRead = 0;
+
+            displayHeader();
+
+            if(error == 1){
+                printf(" ❌ Erreur : Ce pseudo est déjà pris.\n");
+            } 
+            else if(error == 2){
+                printf(" ❌ Erreur de saisie (entrez un pseudo sans espace).\n");
+            } 
+
+            error = 0;
             
             printf(" Saisir le pseudo du joueur %d : ",i+1);
 
@@ -99,42 +114,38 @@ void initPlayers(int nbPlayers, int nbDecks, Player* tab){
             
             itemsRead = scanf("%49s%c", tab[i].username, &nextChar);
 
-            if(itemsRead == 2 && nextChar == '\n'){
-
-                if(strlen(tab[i].username) > 10){
-                    tab[i].username[10] = '.';
-                    tab[i].username[11] = '\0';
-                    tooLong = 1;
-                }
-
-                for(int j = 0 ; j < i ; j++){
-                    if(strcmp(tab[i].username, tab[j].username) == 0){
-                        isDuplicate = 1;
-                        break;
-                    }
-                }
-
-                if(isDuplicate == 1){
-                    printf(" Ce pseudo est déjà pris ! Veuillez en choisir un autre.\n");
-                    continue;
-                }
-                else{
-                    if(tooLong == 1){
-                        printf(" Votre pseudo est long, il sera afficher comme cela : %s\n\n Voulez-vous changer ? [O/n] : ", tab[i].username);
-                        if(askOorN() == 1){
-                            continue;
-                        }
-                    }
+            if(itemsRead != 2 || nextChar != '\n'){
+                while(getchar() != '\n');       // Empty the buffer
+                error = 2;
+                continue;
+            }
+                
+            int tooLong = 0;
+            if(strlen(tab[i].username) > 10){
+                tab[i].username[10] = '.';
+                tab[i].username[11] = '\0';
+                tooLong = 1;
+            }
+                
+            for(int j = 0 ; j < i ; j++){
+                if(strcmp(tab[i].username, tab[j].username) == 0){
+                    error = 1;
                     break;
                 }
             }
 
-
-            if(itemsRead != 2 || nextChar != '\n'){
-                while(getchar() != '\n');       // Empty the buffer
+            if(error == 1){
+                continue;
+            }
+                
+            if(tooLong == 1){
+                printf(" ❌ Erreur : Le pseudo est trop long. Il sera afficher comme cela : %s\n\n Voulez-vous changer ? [O/n] : ", tab[i].username);
+                if(askOorN() == 1){
+                    continue;
+                }
             }
 
-            printf(" Erreur de saisie (entrer un pseudo sans espace).\n");
+            break; // Everything is alright
        
         } while(1);
         
